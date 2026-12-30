@@ -1,27 +1,29 @@
-// Generated natively by sitegen.pnk — Accessible bridge to punk_engine.wasm
-let wasm = null; let wasmBytes = 0;
+// Generated natively by sitegen.pnk — Multilingual accessible bridge to punk_engine.wasm
+let wasm = null; let wasmBytes = 0; let wasmFnCount = 0;
+let curLang = "en"; let curBench = "memstress"; let curQ8 = "m3b";
+function tr(k) { const d = (window.PUNK_I18N && window.PUNK_I18N[curLang]) || (window.PUNK_I18N && window.PUNK_I18N.en) || {}; return d[k] !== undefined ? d[k] : k; }
 const PRESETS = {
-  hello: `// Ejecutado en vivo dentro de punk_engine.wasm (punk --target=wasm)\nfn main() -> i64 {\n    let mut sum = 0\n    for i in 1..=100 { sum += i }\n    println("Suma Gauss 1..=100 = {}", sum)\n    println("Fibonacci WASM fib(24) = {}", fib(24))\n    println("Primos <= 10.000 = {}", sieve(10000))\n    println("Collatz max <= 1.000 = {}", collatz(1000))\n    return 0\n}`,
-  q8: `// Producto escalar cuantizado Q8_0 (nucleo de punkAI 3.0)\nfn main() -> i64 {\n    let mut acc = 0\n    for i in 0..32 {\n        let xq = (i * 7 + 3) % 64 - 32\n        let wq = (i * 11 + 5) % 64 - 32\n        acc += xq * wq\n    }\n    println("Bloque Q8_0 (32 pesos int8) dot = {}", acc)\n    println("Ahorro vs FP32: 71% menos RAM, 0 libc!")\n    return 0\n}`,
-  fib: `// Sucesion de Fibonacci iterativa en punk puro\nfn main() -> i64 {\n    let mut a = 0\n    let mut b = 1\n    for i in 1..=15 {\n        println("Fib({}) = {}", i, b)\n        let next = a + b\n        a = b\n        b = next\n    }\n    return 0\n}`,
-  primes: `// Criba de Eratostenes en WebAssembly nativo\nfn main() -> i64 {\n    for k in 1..=5 {\n        let lim = k * 10000\n        println("Primos <= {} : {}", lim, sieve(lim))\n    }\n    return 0\n}`,
-  ifexpr: `// punk 0.7.0: if-expressions, rangos ..= y operaciones de bits\nfn main() -> i64 {\n    let mut xor_acc = 0\n    for i in 1..=12 {\n        let val = if (i & 1) == 0 { i * i } else { i << 3 }\n        xor_acc = xor_acc ^ val\n        println("i={} -> val={}", i, val)\n    }\n    println("Checksum XOR final = {}", xor_acc)\n    return 0\n}`,
-  collatz: `// Trayectoria de Collatz para n = 27\nfn main() -> i64 {\n    let mut n = 27\n    let mut steps = 0\n    let mut peak = n\n    while n != 1 {\n        if (n & 1) == 0 { n = n >> 1 } else { n = n * 3 + 1 }\n        if n > peak { peak = n }\n        steps += 1\n    }\n    println("n=27 llego a 1 en {} pasos (pico={})", steps, peak)\n    return 0\n}`
+  hello: `// Executed live inside punk_engine.wasm (punk --target=wasm)\nfn main() -> i64 {\n    let mut sum = 0\n    for i in 1..=100 { sum += i }\n    println("Gauss sum 1..=100 = {}", sum)\n    println("WASM recursive fib(24) = {}", fib(24))\n    println("Primes <= 10,000 = {}", sieve(10000))\n    println("Longest Collatz <= 1,000 = {}", collatz(1000))\n    return 0\n}`,
+  q8: `// Quantized Q8_0 block dot-product (core of punkAI 3.0)\nfn main() -> i64 {\n    let mut acc = 0\n    for i in 0..32 {\n        let xq = (i * 7 + 3) % 64 - 32\n        let wq = (i * 11 + 5) % 64 - 32\n        acc += xq * wq\n    }\n    println("Q8_0 block (32 int8 weights) dot = {}", acc)\n    println("Memory savings vs FP32: 71% smaller, 0 libc!")\n    return 0\n}`,
+  fib: `// Iterative Fibonacci sequence in pure punk\nfn main() -> i64 {\n    let mut a = 0\n    let mut b = 1\n    for i in 1..=15 {\n        println("Fib({}) = {}", i, b)\n        let next = a + b\n        a = b\n        b = next\n    }\n    return 0\n}`,
+  primes: `// Sieve of Eratosthenes in native WebAssembly\nfn main() -> i64 {\n    for k in 1..=5 {\n        let lim = k * 10000\n        println("Primes <= {} : {}", lim, sieve(lim))\n    }\n    return 0\n}`,
+  ifexpr: `// punk 0.7.0 if-expressions, ..= ranges & bitwise ops\nfn main() -> i64 {\n    let mut xor_acc = 0\n    for i in 1..=12 {\n        let val = if (i & 1) == 0 { i * i } else { i << 3 }\n        xor_acc = xor_acc ^ val\n        println("i={} -> val={}", i, val)\n    }\n    println("Final XOR checksum = {}", xor_acc)\n    return 0\n}`,
+  collatz: `// Collatz hailstone sequence trace for n = 27\nfn main() -> i64 {\n    let mut n = 27\n    let mut steps = 0\n    let mut peak = n\n    while n != 1 {\n        if (n & 1) == 0 { n = n >> 1 } else { n = n * 3 + 1 }\n        if n > peak { peak = n }\n        steps += 1\n    }\n    println("n=27 reached 1 in {} steps (peak={})", steps, peak)\n    return 0\n}`
 };
 const BENCHMARKS = {
-  memstress: { title: "Memory Stress — 5.000.000 ops de asignacion e indexado", note: "Menor es mejor (ms). punk gana #1 absoluto (1.53 ms, 1.1 MB RSS, binario estatico de 1.872 B).", unit: "ms", higher: false, rows: [{lang:"punk 0.7.0",val:1.53,punk:true},{lang:"clang -O3",val:1.80},{lang:"Rust -O3",val:1.88},{lang:"g++ -O3",val:2.43},{lang:"gcc -O3",val:2.73},{lang:"Java 21",val:40.08},{lang:"Node.js",val:67.94},{lang:"Python 3",val:135.59}] },
-  coldstart: { title: "Arranque en frio (Cold Start) — Lanzar + Stdout + Exit", note: "Menor es mejor (ms). ELF64 estatico 0-libc arranca en 0.17 ms frente a 10–55 ms de runtimes gestionados.", unit: "ms", higher: false, rows: [{lang:"punk 0.7.0",val:0.17,punk:true},{lang:"g++ -O3",val:0.48},{lang:"gcc -O3",val:0.52},{lang:"clang -O3",val:0.55},{lang:"Rust -O3",val:0.63},{lang:"Python 3",val:10.11},{lang:"Java 21",val:23.38},{lang:"Node.js",val:54.96}] },
-  punkai: { title: "punkAI 3.0 — Velocidad real en CPU de portatil (i7-1255U, sin GPU)", note: "Mayor es mejor (tokens/s). Binario punkai2 de 50 KB 0-libc con AVX2+F16C+FMA y work-stealing SYS_clone.", unit: "tok/s", higher: true, rows: [{lang:"stories15M (PQ8)",val:516.0,punk:true},{lang:"Qwen2.5 0.5B Q4_0",val:79.8,punk:true},{lang:"Qwen2.5 3B Q4_K_M",val:12.4,punk:true},{lang:"Dolphin 3.0 3B Libre",val:10.4,punk:true}] },
-  mandelbrot: { title: "Conjunto de Mandelbrot — 400x400 punto fijo", note: "Menor es mejor (ms). punk supera a gcc -O3, g++ -O3 y Rust -O3 con un binario de 1.495 B.", unit: "ms", higher: false, rows: [{lang:"clang -O3",val:5.81},{lang:"punk 0.7.0",val:5.95,punk:true},{lang:"g++ -O3",val:7.08},{lang:"gcc -O3",val:7.36},{lang:"Rust -O3",val:7.39},{lang:"Java 21",val:30.71},{lang:"Node.js",val:65.87},{lang:"Python 3",val:794.03}] },
-  nqueens: { title: "N-Reinas (N = 12) — Backtracking recursivo", note: "Menor es mejor (ms). Algoritmo identico. punk lidera en menor RAM (1.2 MB) y compilacion mas rapida (2.0 ms).", unit: "ms", higher: false, rows: [{lang:"g++ -O3",val:5.11},{lang:"gcc -O3",val:5.30},{lang:"clang -O3",val:5.33},{lang:"Rust -O3",val:5.43},{lang:"punk 0.7.0",val:6.03,punk:true},{lang:"Java 21",val:29.25},{lang:"Node.js",val:61.37},{lang:"Python 3",val:145.93}] },
-  sieve: { title: "Criba de Eratostenes — 100.000 x 30 iteraciones", note: "Menor es mejor (ms). Paridad 1.00x con gcc -O3 gracias a eliminacion de bounds checks y direccionamiento SIB.", unit: "ms", higher: false, rows: [{lang:"gcc -O3",val:5.13},{lang:"punk 0.7.0",val:5.18,punk:true}] },
-  binsize: { title: "Tamano de binario compilado (KB, sin dependencias)", note: "Menor es mejor (KB). punk genera ELF64 estaticos de 1.2 KB (CLI), 50 KB (motor LLM) y 257 KB (IDE X11).", unit: "KB", higher: false, rows: [{lang:"punk CLI (0 libc)",val:1.2,punk:true},{lang:"gcc -O3 (dinamico)",val:16.0},{lang:"punkai2 LLM (0 libc)",val:50.5,punk:true},{lang:"punkOS UEFI (0 Linux)",val:156.0,punk:true},{lang:"punkAI Studio X11",val:257.2,punk:true},{lang:"Rust -O3 (estatico)",val:4500.0}] }
+  memstress: { tk: "b_mem_t", nk: "b_mem_n", unit: "ms", rows: [{lang:"punk 0.7.0",val:1.53,punk:true},{lang:"clang -O3",val:1.80},{lang:"Rust -O3",val:1.88},{lang:"g++ -O3",val:2.43},{lang:"gcc -O3",val:2.73},{lang:"Java 21",val:40.08},{lang:"Node.js",val:67.94},{lang:"Python 3",val:135.59}] },
+  coldstart: { tk: "b_cold_t", nk: "b_cold_n", unit: "ms", rows: [{lang:"punk 0.7.0",val:0.17,punk:true},{lang:"g++ -O3",val:0.48},{lang:"gcc -O3",val:0.52},{lang:"clang -O3",val:0.55},{lang:"Rust -O3",val:0.63},{lang:"Python 3",val:10.11},{lang:"Java 21",val:23.38},{lang:"Node.js",val:54.96}] },
+  punkai: { tk: "b_ai_t", nk: "b_ai_n", unit: "tok/s", rows: [{lang:"stories15M (PQ8)",val:516.0,punk:true},{lang:"Qwen2.5 0.5B Q4_0",val:79.8,punk:true},{lang:"Qwen2.5 3B Q4_K_M",val:12.4,punk:true},{lang:"Dolphin 3.0 3B Libre",val:10.4,punk:true}] },
+  mandelbrot: { tk: "b_man_t", nk: "b_man_n", unit: "ms", rows: [{lang:"clang -O3",val:5.81},{lang:"punk 0.7.0",val:5.95,punk:true},{lang:"g++ -O3",val:7.08},{lang:"gcc -O3",val:7.36},{lang:"Rust -O3",val:7.39},{lang:"Java 21",val:30.71},{lang:"Node.js",val:65.87},{lang:"Python 3",val:794.03}] },
+  nqueens: { tk: "b_nq_t", nk: "b_nq_n", unit: "ms", rows: [{lang:"g++ -O3",val:5.11},{lang:"gcc -O3",val:5.30},{lang:"clang -O3",val:5.33},{lang:"Rust -O3",val:5.43},{lang:"punk 0.7.0",val:6.03,punk:true},{lang:"Java 21",val:29.25},{lang:"Node.js",val:61.37},{lang:"Python 3",val:145.93}] },
+  sieve: { tk: "b_sieve_t", nk: "b_sieve_n", unit: "ms", rows: [{lang:"gcc -O3",val:5.13},{lang:"punk 0.7.0",val:5.18,punk:true}] },
+  binsize: { tk: "b_size_t", nk: "b_size_n", unit: "KB", rows: [{lang:"punk CLI (0 libc)",val:1.2,punk:true},{lang:"gcc -O3 (dynamic)",val:16.0},{lang:"punkai2 LLM (0 libc)",val:50.5,punk:true},{lang:"punkOS UEFI (0 Linux)",val:156.0,punk:true},{lang:"punkAI Studio X11",val:257.2,punk:true},{lang:"Rust -O3 (static)",val:4500.0}] }
 };
 const Q8_MODELS = {
-  m15: { fp32: "60.8 MB", q: "17.1 MB (PQ8)", tps: "516 tok/s", load: "1.5 ms", note: "Cuantizado en 23 ms por quantize.pnk (binario de 6.1 KB 0-libc)." },
-  m05: { fp32: "1.98 GB", q: "358 MB RAM (Q4_0)", tps: "78 tok/s", load: "29 ms", note: "Qwen2.5-0.5B Instruct en modo Turbo CPU — responde casi al instante." },
-  m3b: { fp32: "12.8 GB", q: "1.92 GB (Q4_K_M)", tps: "10.4 tok/s", load: "46 ms", note: "Dolphin 3.0 Llama-3.2 3B Libre: espanol fluido, sin sermones y sin GPU." },
-  m7b: { fp32: "28.0 GB", q: "4.3 GB (Q4_K_M)", tps: "~5 tok/s", load: "~80 ms", note: "Cabe holgado en un portatil de 16 GB gracias a SYS_mmap cero copias." }
+  m15: { fp32: "60.8 MB", q: "17.1 MB (PQ8)", tps: "516 tok/s", load: "1.5 ms", nk: "q8_m15" },
+  m05: { fp32: "1.98 GB", q: "358 MB RAM (Q4_0)", tps: "78 tok/s", load: "29 ms", nk: "q8_m05" },
+  m3b: { fp32: "12.8 GB", q: "1.92 GB (Q4_K_M)", tps: "10.4 tok/s", load: "46 ms", nk: "q8_m3b" },
+  m7b: { fp32: "28.0 GB", q: "4.3 GB (Q4_K_M)", tps: "~5 tok/s", load: "~80 ms", nk: "q8_m7b" }
 };
 function runPlayground() {
   if (!wasm) return;
@@ -34,8 +36,8 @@ function runPlayground() {
   const outLen = Number(wasm.eval_punk(BigInt(n)));
   const dt = performance.now() - t0;
   const out = new TextDecoder().decode(mem.slice(131072, 131072 + outLen));
-  document.getElementById("play-out").textContent = out || "(programa terminado sin salida stdout)";
-  document.getElementById("play-time").textContent = `ejecutado en ${dt.toFixed(2)} ms (WASM)`;
+  document.getElementById("play-out").textContent = out || "(exit 0)";
+  document.getElementById("play-time").textContent = tr("exec_ms").replace("{ms}", dt.toFixed(2));
 }
 const PALS = ["Punk Zine", "Acid Volt", "Blood & Ink", "Xerox B&W"];
 const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -84,14 +86,15 @@ function runLiveBenchmarks() {
   if (!wasm) return;
   const tests = [
     { name: "Q8_0 LLM MatMul (128x512)", runW: () => Number(wasm.bench_q8_matmul(128n, 512n)), runJ: () => jsQ8Matmul(128, 512) },
-    { name: "Recursivo fib(33)", runW: () => Number(wasm.bench_fib(33n)), runJ: () => jsFib(33) },
-    { name: "Criba 50k x 15", runW: () => Number(wasm.bench_sieve(50000n, 15n)), runJ: () => jsSieve(50000, 15) },
+    { name: "Recursive fib(33)", runW: () => Number(wasm.bench_fib(33n)), runJ: () => jsFib(33) },
+    { name: "Sieve 50k x 15", runW: () => Number(wasm.bench_sieve(50000n, 15n)), runJ: () => jsSieve(50000, 15) },
     { name: "Collatz Max (100k)", runW: () => Number(wasm.bench_collatz(100000n)), runJ: () => jsCollatz(100000) },
     { name: "Mandelbrot 240x180", runW: () => Number(wasm.bench_mandel_checksum(240n, 180n, 96n)), runJ: () => jsMandel(240, 180, 96) },
     { name: "IEEE CRC32 (4KB x 16)", runW: () => Number(wasm.bench_crc32(4096n, 16n)), runJ: () => jsCrc32(4096, 16) }
   ];
   const box = document.getElementById("live-bench-rows");
   box.replaceChildren();
+  const jsLbl = tr("js_eng");
   for (const t of tests) {
     const tw0 = performance.now(); const rw = t.runW(); const tw = performance.now() - tw0;
     const tj0 = performance.now(); const rj = t.runJ(); const tj = performance.now() - tj0;
@@ -100,14 +103,14 @@ function runLiveBenchmarks() {
     const item = document.createElement("div"); item.className = "lb-item";
     item.innerHTML = `<div class="lb-top"><span>${t.name}</span><span class="lb-ratio">chk=${rw} (${ok})</span></div>` +
       `<div class="lb-bars"><div class="lb-line"><span class="bar-lang is-punk">punk WASM</span><div class="bar-track"><div class="bar-fill is-punk" style="width:${Math.max(5,(tw/mx)*100).toFixed(1)}%"></div></div><span class="bar-val is-punk">${tw.toFixed(1)} ms</span></div>` +
-      `<div class="lb-line"><span class="bar-lang">JS Motor</span><div class="bar-track"><div class="bar-fill is-other" style="width:${Math.max(5,(tj/mx)*100).toFixed(1)}%"></div></div><span class="bar-val">${tj.toFixed(1)} ms</span></div></div>`;
+      `<div class="lb-line"><span class="bar-lang">${jsLbl}</span><div class="bar-track"><div class="bar-fill is-other" style="width:${Math.max(5,(tj/mx)*100).toFixed(1)}%"></div></div><span class="bar-val">${tj.toFixed(1)} ms</span></div></div>`;
     box.appendChild(item);
   }
 }
 function renderBench(key) {
-  const b = BENCHMARKS[key]; if (!b) return;
-  document.getElementById("bench-title").textContent = b.title;
-  document.getElementById("bench-note").textContent = b.note;
+  curBench = key; const b = BENCHMARKS[key]; if (!b) return;
+  document.getElementById("bench-title").textContent = tr(b.tk);
+  document.getElementById("bench-note").textContent = tr(b.nk);
   const maxV = Math.max(...b.rows.map(r => r.val)), minV = Math.min(...b.rows.map(r => r.val));
   const logS = maxV / Math.max(minV, 0.01) > 25;
   const el = document.getElementById("bench-bars"); el.replaceChildren();
@@ -119,12 +122,32 @@ function renderBench(key) {
   }
 }
 function renderQ8(key) {
-  const d = Q8_MODELS[key]; if (!d) return;
+  curQ8 = key; const d = Q8_MODELS[key]; if (!d) return;
   document.getElementById("q8-fp32").textContent = d.fp32;
   document.getElementById("q8-quant").textContent = d.q;
   document.getElementById("q8-tps").textContent = d.tps;
   document.getElementById("q8-load").textContent = d.load;
-  document.getElementById("q8-note").textContent = d.note;
+  document.getElementById("q8-note").textContent = tr(d.nk);
+}
+function updateWasmBadge() {
+  if (!wasm) return;
+  document.getElementById("wasm-badge-text").textContent = tr("wasm_ok").replace("{kb}", (wasmBytes / 1024).toFixed(1)).replace("{nf}", String(wasmFnCount));
+}
+function applyLang(lang, persist) {
+  if (!window.PUNK_I18N || !window.PUNK_I18N[lang]) lang = "en";
+  curLang = lang;
+  document.documentElement.lang = lang;
+  document.title = tr("meta_title");
+  const md = document.querySelector("meta[name='description']"); if (md) md.setAttribute("content", tr("meta_desc"));
+  const sel = document.getElementById("lang-select"); if (sel) sel.value = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.getAttribute("data-i18n"); const v = tr(k); if (v !== k) el.textContent = v; });
+  document.querySelectorAll("[data-i18n-html]").forEach(el => { const k = el.getAttribute("data-i18n-html"); const v = tr(k); if (v !== k) el.innerHTML = v; });
+  const isDark = document.documentElement.getAttribute("data-theme") !== "light";
+  document.getElementById("theme-label").textContent = isDark ? tr("theme_paper") : tr("theme_ink");
+  document.getElementById("pal-btn").textContent = tr("pal_pfx") + PALS[cPal];
+  renderBench(curBench); renderQ8(curQ8); updateWasmBadge();
+  if (wasm) runLiveBenchmarks();
+  if (persist) { try { localStorage.setItem("punk-lang", lang); } catch {} try { const u = new URL(window.location.href); if (lang === "en") u.searchParams.delete("lang"); else u.searchParams.set("lang", lang); history.replaceState(null, "", u.toString()); } catch {} }
 }
 function setCanvasMode(mode) {
   cMode = mode; cancelAnimationFrame(rafId);
@@ -138,13 +161,13 @@ async function bootPunkWasm() {
     wasmBytes = buf.byteLength;
     const { instance } = await WebAssembly.instantiate(buf);
     wasm = instance.exports;
-    const nf = Object.keys(wasm).filter(k => typeof wasm[k] === "function").length;
-    document.getElementById("wasm-badge-text").textContent = `punk_engine.wasm ACTIVO (${(wasmBytes/1024).toFixed(1)} KB · ${nf} funciones punk) — 0 LLVM`;
+    wasmFnCount = Object.keys(wasm).filter(k => typeof wasm[k] === "function").length;
+    updateWasmBadge();
     runPlayground();
     setCanvasMode("raycast");
-    setTimeout(runLiveBenchmarks, 120);
+    setTimeout(runLiveBenchmarks, 100);
   } catch (err) {
-    document.getElementById("wasm-badge-text").textContent = "Error cargando WASM: " + err.message;
+    document.getElementById("wasm-badge-text").textContent = "WASM load error: " + err.message;
   }
 }
 document.getElementById("play-code").value = PRESETS.hello;
@@ -159,19 +182,22 @@ cv.addEventListener("contextmenu", e => { e.preventDefault(); if (cMode !== "fra
 document.getElementById("mode-raycast").addEventListener("click", () => setCanvasMode("raycast"));
 document.getElementById("mode-fractal").addEventListener("click", () => setCanvasMode("fractal"));
 document.getElementById("mode-plasma").addEventListener("click", () => setCanvasMode("plasma"));
-document.getElementById("pal-btn").addEventListener("click", () => { cPal = (cPal + 1) % 4; document.getElementById("pal-btn").textContent = "Paleta: " + PALS[cPal]; if (cMode === "fractal") drawFractal(); else if (cMode === "raycast") drawRaycastOnce(); });
+document.getElementById("pal-btn").addEventListener("click", () => { cPal = (cPal + 1) % 4; document.getElementById("pal-btn").textContent = tr("pal_pfx") + PALS[cPal]; if (cMode === "fractal") drawFractal(); else if (cMode === "raycast") drawRaycastOnce(); });
 document.getElementById("zoom-reset").addEventListener("click", () => { fCx = -32768; fCy = 0; fScale = 196608; rcAng = 24; if (cMode === "fractal") drawFractal(); else if (cMode === "raycast") drawRaycastOnce(); });
-// Accessible WAI-ARIA Tabs (Click + ArrowLeft/ArrowRight/Home/End)
 const bTabs = Array.from(document.querySelectorAll(".bench-tab"));
 function activateBenchTab(btn) { bTabs.forEach(t => { const on = t === btn; t.classList.toggle("active", on); t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; }); renderBench(btn.dataset.bench); }
 bTabs.forEach((btn, idx) => { btn.addEventListener("click", () => activateBenchTab(btn)); btn.addEventListener("keydown", e => { let ni = -1; if (e.key === "ArrowRight") ni = (idx + 1) % bTabs.length; else if (e.key === "ArrowLeft") ni = (idx - 1 + bTabs.length) % bTabs.length; else if (e.key === "Home") ni = 0; else if (e.key === "End") ni = bTabs.length - 1; if (ni >= 0) { e.preventDefault(); bTabs[ni].focus(); activateBenchTab(bTabs[ni]); } }); });
 document.querySelectorAll(".gal-thumb").forEach(btn => btn.addEventListener("click", () => { document.querySelectorAll(".gal-thumb").forEach(t => { t.classList.remove("active"); t.setAttribute("aria-pressed","false"); }); btn.classList.add("active"); btn.setAttribute("aria-pressed","true"); document.getElementById("gal-main").src = btn.dataset.src; document.getElementById("gal-main").alt = btn.dataset.cap; document.getElementById("gal-cap").textContent = btn.dataset.cap; }));
-document.getElementById("copy-btn").addEventListener("click", async () => { const cmd = document.getElementById("install-cmd").textContent.trim(); try { await navigator.clipboard.writeText(cmd); } catch {} const b = document.getElementById("copy-btn"); b.textContent = "Copiado!"; document.getElementById("copy-status").textContent = "Comando de instalacion copiado al portapapeles"; setTimeout(() => b.textContent = "Copiar", 1800); });
+document.getElementById("copy-btn").addEventListener("click", async () => { const cmd = document.getElementById("install-cmd").textContent.trim(); try { await navigator.clipboard.writeText(cmd); } catch {} const b = document.getElementById("copy-btn"); b.textContent = tr("copied"); document.getElementById("copy-status").textContent = tr("copied_sr"); setTimeout(() => b.textContent = tr("copy"), 1800); });
 const root = document.documentElement, tLbl = document.getElementById("theme-label");
-function applyTheme(t) { root.setAttribute("data-theme", t); tLbl.textContent = t === "dark" ? "Papel" : "Tinta"; try { localStorage.setItem("punk-theme", t); } catch {} }
+function applyTheme(t) { root.setAttribute("data-theme", t); tLbl.textContent = t === "dark" ? tr("theme_paper") : tr("theme_ink"); try { localStorage.setItem("punk-theme", t); } catch {} }
 try { const s = localStorage.getItem("punk-theme"); if (s === "light" || s === "dark") applyTheme(s); } catch {}
 document.getElementById("theme-toggle").addEventListener("click", () => applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"));
 const navBtn = document.getElementById("nav-toggle"), mobNav = document.getElementById("mobile-nav");
 if (navBtn && mobNav) { const closeNav = () => { mobNav.hidden = true; navBtn.setAttribute("aria-expanded", "false"); }; navBtn.addEventListener("click", () => { const open = mobNav.hidden; mobNav.hidden = !open; navBtn.setAttribute("aria-expanded", String(open)); }); mobNav.querySelectorAll("a").forEach(a => a.addEventListener("click", closeNav)); document.addEventListener("keydown", e => { if (e.key === "Escape" && !mobNav.hidden) { closeNav(); navBtn.focus(); } }); }
-renderBench("memstress"); renderQ8("m3b");
+const langSel = document.getElementById("lang-select");
+if (langSel) langSel.addEventListener("change", () => applyLang(langSel.value, true));
+let initLang = "en";
+try { const qp = new URLSearchParams(window.location.search).get("lang"); const saved = localStorage.getItem("punk-lang"); if (qp && window.PUNK_I18N && window.PUNK_I18N[qp]) initLang = qp; else if (saved && window.PUNK_I18N && window.PUNK_I18N[saved]) initLang = saved; } catch {}
+applyLang(initLang, false);
 bootPunkWasm();

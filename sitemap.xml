@@ -1,17 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://punklang-dev.github.io/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://punklang-dev.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://punklang-dev.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://punklang-dev.github.io/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://punklang-dev.github.io/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://punklang-dev.github.io/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://punklang-dev.github.io/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://punklang-dev.github.io/?lang=ja"/>
     <image:image>
       <image:loc>https://punklang-dev.github.io/assets/og-punk.png</image:loc>
-      <image:title>punk — Lenguaje de sistemas, punkAI Studio 3.0 y punkOS 0.5</image:title>
+      <image:title>punk — Systems Language, punkAI Studio 3.0 &amp; punkOS 0.5</image:title>
     </image:image>
     <image:image>
       <image:loc>https://punklang-dev.github.io/assets/punkai_studio_3.0.png</image:loc>
-      <image:title>punkAI Studio 3.0 — IDE de IA nativo X11 en 257 KB sin dependencias</image:title>
+      <image:title>punkAI Studio 3.0 — 257 KB Native X11 AI IDE with Zero Dependencies</image:title>
     </image:image>
   </url>
 </urlset>
