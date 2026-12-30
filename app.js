@@ -42,12 +42,12 @@ function runPlayground() {
 const PALS = ["Punk Zine", "Acid Volt", "Blood & Ink", "Xerox B&W"];
 const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let cMode = "raycast", cPal = 0, fCx = -32768, fCy = 0, fScale = 196608, pTick = 0, rcAng = 24, rafId = 0;
+let cvEl = null, cvCtx = null, cvImg = null, cvBuf = null, fpsEl = null;
 function blitCanvas(ms, label) {
-  const cv = document.getElementById("punk-canvas");
-  const ctx = cv.getContext("2d");
-  const view = new Uint8ClampedArray(wasm.memory.buffer, 262144, cv.width * cv.height * 4);
-  ctx.putImageData(new ImageData(view, cv.width, cv.height), 0, 0);
-  document.getElementById("canvas-fps").textContent = `${label} · ${ms.toFixed(1)} ms`;
+  if (!cvEl) { cvEl = document.getElementById("punk-canvas"); cvCtx = cvEl.getContext("2d", { alpha: false }); fpsEl = document.getElementById("canvas-fps"); }
+  if (!cvImg || cvBuf !== wasm.memory.buffer) { cvBuf = wasm.memory.buffer; cvImg = new ImageData(new Uint8ClampedArray(cvBuf, 262144, cvEl.width * cvEl.height * 4), cvEl.width, cvEl.height); }
+  cvCtx.putImageData(cvImg, 0, 0);
+  fpsEl.textContent = `${label} · ${ms.toFixed(1)} ms`;
 }
 function drawFractal() {
   if (!wasm) return;
@@ -95,10 +95,12 @@ function runLiveBenchmarks() {
   const box = document.getElementById("live-bench-rows");
   box.replaceChildren();
   const jsLbl = tr("js_eng");
+  const wasAnim = (cMode === "plasma" || cMode === "raycast") && !reducedMotion;
+  if (wasAnim) cancelAnimationFrame(rafId);
   for (const t of tests) {
-    t.runW(); t.runJ(); // symmetric JIT warmup for both WASM & JS
-    const tw0 = performance.now(); const rw = t.runW(); const tw = performance.now() - tw0;
-    const tj0 = performance.now(); const rj = t.runJ(); const tj = performance.now() - tj0;
+    t.runW(); t.runJ(); t.runW(); t.runJ(); // symmetric warmup (WASM TurboFan + JS)
+    let tw = 1e9, tj = 1e9, rw = 0, rj = 0;
+    for (let k = 0; k < 3; k++) { const a = performance.now(); rw = t.runW(); tw = Math.min(tw, performance.now() - a); const b = performance.now(); rj = t.runJ(); tj = Math.min(tj, performance.now() - b); }
     const mx = Math.max(tw, tj, 0.1);
     const ok = rw === rj ? "OK" : "DIFF";
     const spd = tw > 0.05 ? (tj / tw).toFixed(1) + "x · " : "";
@@ -108,6 +110,7 @@ function runLiveBenchmarks() {
       `<div class="lb-line"><span class="bar-lang">${jsLbl}</span><div class="bar-track"><div class="bar-fill is-other" style="width:${Math.max(5,(tj/mx)*100).toFixed(1)}%"></div></div><span class="bar-val">${tj.toFixed(1)} ms</span></div></div>`;
     box.appendChild(item);
   }
+  if (wasAnim) rafId = requestAnimationFrame(animLoop);
 }
 function renderBench(key) {
   curBench = key; const b = BENCHMARKS[key]; if (!b) return;

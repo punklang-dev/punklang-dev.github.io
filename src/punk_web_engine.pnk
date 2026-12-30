@@ -27,7 +27,7 @@ fn bench_sieve(limit: i64, reps: i64) -> i64 {
     if lim > 65000 { lim = 65000 }
     let mut cnt = 0
     for r in 0..reps {
-        for i in 0..=lim { mem_w8(i, 1) }
+        mem_fill(0, 1, lim + 1)
         mem_w8(0, 0)
         mem_w8(1, 0)
         let mut p = 2
@@ -214,19 +214,83 @@ fn fast_sin(a: i64) -> i64 {
     return sgn * v
 }
 
-// Animated 60 FPS Plasma shader written 100% in punk -> WASM @ 262144
-fn render_plasma(w: i64, h: i64, tick: i64, pal: i64) -> i64 {
-    let mut off = 262144
-    for py in 0..h {
-        let s1 = fast_sin(py * 2 + tick * 3)
-        let s2 = fast_sin(py * 3 - tick * 2)
-        for px in 0..w {
-            let v1 = fast_sin(px * 2 + tick * 2) + s1
-            let v2 = fast_sin(px + py + tick * 4) + s2
-            let mix = ((v1 + v2 + 512) >> 2) & 255
-            mem_w32(off, palette_color(mix, 256, pal))
-            off += 4
+// Smooth 256-entry sine & plasma color LUTs stored in free memory @ 200000..202055
+// (Zero overlap with [0..65535] benchmarks, [65536..163839] playground, or [262144..] framebuffer!)
+const SIN_LUT = 200000
+const PAL_LUT = 201024
+const PAL_TAG = 202048
+
+fn ensure_plasma_luts(pal: i64) -> void {
+    // Initialize sine lookup table once (smooth cubic-blended wave in [-127, 127])
+    if mem_r32(PAL_TAG + 8) != 1 {
+        let mut i = 0
+        while i < 256 {
+            let mut q = i
+            let mut sgn = 1
+            if q >= 128 { q = q - 128  sgn = -1 }
+            // Smooth parabolic sine approximation (scaled cleanly to 0..127)
+            let p = q * (128 - q)
+            let v = (p * (4096 + p / 4)) >> 17
+            let mut s = sgn * v
+            if s > 127 { s = 127 }
+            if s < -127 { s = -127 }
+            mem_w32(SIN_LUT + i * 4, s + 128)
+            i += 1
         }
+        mem_w32(PAL_TAG + 8, 1)
+    }
+    if mem_r32(PAL_TAG) == pal + 1 { return }
+    let mut i = 0
+    while i < 256 {
+        // Cosine-like smooth cyclic ramp 0..255..0 (no harsh x13 zebra striping!)
+        let w = if i < 128 { i * 2 } else { (255 - i) * 2 }
+        let mut c = 0
+        if pal == 0 {
+            // Punk Zine silky ramp: Ink Black -> Anarchy Magenta (#FF1E56) -> Acid Volt (#D9FF00)
+            if w < 128 {
+                c = pack_rgba(14 + (w * 241) / 128, 10 + (w * 20) / 128, 18 + (w * 68) / 128)
+            } else {
+                let u = w - 128
+                c = pack_rgba(255 - (u * 38) / 128, 30 + (u * 225) / 128, 86 - (u * 82) / 128)
+            }
+        } else if pal == 1 {
+            // Acid Volt / Emerald glow
+            c = pack_rgba(10 + (w * w) / 305, 16 + (w * 239) / 255, 12 + (w * 58) / 255)
+        } else if pal == 2 {
+            // Blood & Neon Amber
+            c = pack_rgba(22 + (w * 233) / 255, 8 + (w * w) / 480, 18 + (w * 54) / 255)
+        } else {
+            // Smooth Xerographic Silver/Ink
+            let g = 12 + (w * 236) / 255
+            c = pack_rgba(g, g, g)
+        }
+        mem_w32(PAL_LUT + i * 4, c)
+        i += 1
+    }
+    mem_w32(PAL_TAG, pal + 1)
+}
+
+// Silky-smooth 60 FPS Plasma shader (LUT-accelerated, zero division per pixel!)
+fn render_plasma(w: i64, h: i64, tick: i64, pal: i64) -> i64 {
+    ensure_plasma_luts(pal)
+    let mut off = 262144
+    let t = tick
+    let mut py = 0
+    while py < h {
+        let s1 = mem_r32(SIN_LUT + ((py + t * 2) & 255) * 4)
+        let s2 = mem_r32(SIN_LUT + ((((py * 3) >> 1) - t) & 255) * 4)
+        let row_diag = py + (t >> 1)
+        let mut px = 0
+        while px < w {
+            let v1 = mem_r32(SIN_LUT + ((px + t) & 255) * 4)
+            let v2 = mem_r32(SIN_LUT + ((px + row_diag) & 255) * 4)
+            let v3 = mem_r32(SIN_LUT + ((((px >> 1) + (py >> 1)) - t) & 255) * 4)
+            let idx = ((v1 + v2 + v3 + s1 + s2) >> 2) & 255
+            mem_w32(off, mem_r32(PAL_LUT + idx * 4))
+            off += 4
+            px += 1
+        }
+        py += 1
     }
     return w * h
 }
