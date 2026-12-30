@@ -222,7 +222,7 @@ fn emit_css_part4(b: &mut VecI64) -> void {
     let c37 = bytes(".gal-thumb { padding: 0.25rem; background: var(--paper-2); border: 2px solid var(--line); cursor: pointer; text-align: center; color: var(--ink); font-family: var(--font-mono); font-size: 0.7rem; font-weight: 800; text-transform: uppercase; }")
     let c38 = bytes(".gal-thumb img { display: block; width: 100%; height: auto; margin-bottom: 0.25rem; }")
     let c39 = bytes(".gal-thumb.active, .gal-thumb:hover { border-color: var(--volt); box-shadow: 3px 3px 0 var(--pink); }")
-    let c40 = bytes(".eco-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }")
+    let c40 = bytes(".eco-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }")
     let c41 = bytes(".eco-card { padding: 1.3rem; display: flex; flex-direction: column; justify-content: space-between; }")
     let c42 = bytes(".eco-card h3 { margin: 0.55rem 0 0.45rem; font-family: var(--font-display); font-size: 1.12rem; text-transform: uppercase; } .eco-card p { margin: 0 0 0.8rem; color: var(--muted); font-size: 0.9rem; }")
     let c43 = bytes(".muted-sm { font-size: 0.82rem !important; color: var(--muted); margin: 0; }")
