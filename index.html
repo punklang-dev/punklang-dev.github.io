@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>punk 0.7.0 — AI-Native Systems Language (0 LLVM · 0 libc · 0 GC)</title>
+  <meta name="description" content="punk is a self-hosted, 4-phase optimizing systems programming language targeting x86-64, ARM64, UEFI, and ESP32-C3 with zero LLVM, zero libc, and zero garbage collector.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" type="image/svg+xml" href="assets/punk-logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="punk home">
+        <img src="assets/punk-logo.svg" alt="punk Mohawk logo" width="38" height="38" decoding="async">
+        <span class="brand-name">punk</span>
+        <span class="ver-pill">v0.7.0</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#compiler">Compiler</a>
+        <a href="#ecosystem">Ecosystem</a>
+        <a href="#ai-dx">AI-Native DX</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="btn-ghost" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">
+          <span id="theme-label">Light</span>
+        </button>
+        <a class="btn-primary btn-sm" href="https://github.com/punklang-dev/punk" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">SELF-HOSTED · 3-STAGE FIXED POINT · ZERO DEPENDENCIES</p>
+          <h1>Systems speed.<br><span class="accent-text">Zero bloat.</span><br>Built for humans &amp; AI.</h1>
+          <p class="lead">
+            <strong>punk 0.7.0</strong> compiles directly from clean, Rust-inspired syntax into static native machine code for
+            <strong>x86-64</strong>, <strong>ARM64</strong>, <strong>bare-metal UEFI</strong>, and <strong>ESP32-C3 RISC-V</strong> —
+            with <strong>0 LLVM</strong>, <strong>0 <code>libc</code></strong>, and <strong>0 garbage collector</strong>.
+          </p>
+
+          <div class="install-box" role="region" aria-label="One-line Linux installer">
+            <code id="install-cmd">curl -fsSL https://raw.githubusercontent.com/punklang-dev/punk/main/install.sh | sh</code>
+            <button id="copy-btn" class="copy-btn" type="button">Copy</button>
+          </div>
+          <span id="copy-status" class="sr-only" aria-live="polite"></span>
+
+          <div class="hero-ctas">
+            <a class="btn-primary" href="https://github.com/punklang-dev/punk/releases/tag/v0.7.0" target="_blank" rel="noopener">Download v0.7.0 (454 KB)</a>
+            <a class="btn-secondary" href="https://raw.githubusercontent.com/punklang-dev/punk/main/LLMS.txt" target="_blank" rel="noopener">Read LLMS.txt</a>
+            <a class="btn-secondary" href="https://github.com/punklang-dev/punk-examples" target="_blank" rel="noopener">21 Examples</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card">
+            <div class="code-chrome">
+              <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
+              <span class="code-filename">packed_bytebuf_crc32.pnk — punk 0.7.0</span>
+            </div>
+            <pre class="code-block"><code><span class="kw">fn</span> <span class="fn">crc32</span>(buf: &amp;<span class="ty">ByteBuf</span>) -> <span class="ty">i64</span> {
+    <span class="kw">let mut</span> crc = <span class="num">4294967295</span>;
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="num">0</span>..buf_len(buf) {
+        <span class="kw">let</span> b = buf_get(buf, i);
+        crc = crc ^ b;
+        <span class="kw">for</span> bit <span class="kw">in</span> <span class="num">0</span>..<span class="num">8</span> {
+            crc = <span class="kw">if</span> (crc &amp; <span class="num">1</span>) != <span class="num">0</span> {
+                (crc &gt;&gt; <span class="num">1</span>) ^ <span class="num">3988292384</span>
+            } <span class="kw">else</span> {
+                crc &gt;&gt; <span class="num">1</span>
+            };
+        }
+    }
+    <span class="kw">return</span> crc ^ <span class="num">4294967295</span>;
+}
+
+<span class="cm">// Compiled in 1.8 ms -> 2,150 B static ELF64 (0 libc)</span></code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="container stats-strip">
+        <div class="stat-tile">
+          <div class="stat-val accent-ok">1.70 ms</div>
+          <div class="stat-lbl">#1 Memory Stress (5M ops)<br>Beats Rust (-O3), g++, clang &amp; gcc</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-val accent-sky">0.17 ms</div>
+          <div class="stat-lbl">#1 Cold Start · 1,203 B Binary<br>100% static ELF64, 0 dynamic libs</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-val accent-violet">444 KB</div>
+          <div class="stat-lbl">Self-Hosted Compiler<br>Byte-identical 3-stage fixed point</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-val accent-amber">4 Targets</div>
+          <div class="stat-lbl">x86-64 · ARM64 · UEFI · ESP32-C3<br>Zero LLVM, zero external assembler</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE BENCHMARKS -->
+    <section id="benchmarks" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">100% MEASURED · ZERO BENCHMARK HACKS</p>
+          <h2>Real 4-Category Benchmarks vs C, C++, Rust, Java, Node &amp; Python</h2>
+          <p class="section-sub">
+            Every language runs the exact same algorithm on the same Linux x86-64 host. Lower is better.
+            Reproduce locally with <code>python3 benchmarks/run_benchmarks.py</code>.
+          </p>
+        </div>
+
+        <div class="bench-tabs" role="tablist" aria-label="Benchmark categories">
+          <button class="bench-tab active" role="tab" aria-selected="true" data-bench="memstress" type="button">Memory Stress (5M)</button>
+          <button class="bench-tab" role="tab" aria-selected="false" data-bench="coldstart" type="button">Cold Start (CLI)</button>
+          <button class="bench-tab" role="tab" aria-selected="false" data-bench="mandelbrot" type="button">Mandelbrot 400×400</button>
+          <button class="bench-tab" role="tab" aria-selected="false" data-bench="nqueens" type="button">N-Queens (12)</button>
+          <button class="bench-tab" role="tab" aria-selected="false" data-bench="sieve" type="button">Sieve 100k × 30</button>
+          <button class="bench-tab" role="tab" aria-selected="false" data-bench="binsize" type="button">Binary Size (KB)</button>
+        </div>
+
+        <div class="bench-panel">
+          <div class="bench-meta">
+            <h3 id="bench-title">Memory Stress — 5,000,000 Allocation &amp; Indexing Ops</h3>
+            <p id="bench-note">Measured median wall time (ms). punk 0.7.0 wins #1 overall with 1,240 KB RSS and 1,872 B static binary.</p>
+          </div>
+          <div id="bench-bars" class="bench-bars" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-PHASE COMPILER ARCHITECTURE -->
+    <section id="compiler" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">ZERO LLVM · ZERO EXTERNAL LINKER</p>
+          <h2>4-Phase Self-Hosted Optimizing Compiler</h2>
+          <p class="section-sub">
+            The entire compiler (~6,600 lines of <code>.pnk</code>) compiles itself to a byte-identical 3-stage fixed point (<code>stage2 == stage3</code>) in ~150 ms.
+          </p>
+        </div>
+
+        <div class="pipeline-grid">
+          <article class="pipe-card">
+            <div class="pipe-num">01</div>
+            <h3>Frontend &amp; IR</h3>
+            <p>Recursive-descent parser, ownership/borrow checking, <code>if</code>-expressions, inclusive ranges (<code>..=</code>), packed <code>ByteBuf</code>, and typed 4-operand SSA-like IR.</p>
+          </article>
+          <article class="pipe-card">
+            <div class="pipe-num">02</div>
+            <h3>General Optimizer</h3>
+            <p>Cost-based leaf function inlining, constant folding, local CSE, copy propagation, 3-sweep DCE, LICM, positivity BCE, 128-bit SSE2 auto-vectorization, and true <code>jmp</code> TCO.</p>
+          </article>
+          <article class="pipe-card">
+            <div class="pipe-num">03</div>
+            <h3>Linear Scan RegAlloc</h3>
+            <p>11 hardware registers (<code>rbx</code>, <code>r12</code>–<code>r15</code>, <code>r8</code>–<code>r11</code>, <code>rsi</code>, <code>rdi</code>), live-interval coalescing, shrink-wrapping, and <code>lea</code>/SIB addressing fusion.</p>
+          </article>
+          <article class="pipe-card">
+            <div class="pipe-num">04</div>
+            <h3>4 Native Backends</h3>
+            <p>Direct machine-code emission into Linux x86-64 ELF64, Linux ARM64 (AArch64) ELF64, x86-64 UEFI PE32+, and ESP32-C3 RISC-V 32-bit binaries.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ECOSYSTEM SHOWCASE -->
+    <section id="ecosystem" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">REAL SOFTWARE BUILT IN PUNK</p>
+          <h2>The punk Ecosystem</h2>
+          <p class="section-sub">
+            From a bare-metal graphical UEFI operating system to a daily-driver web browser and playable 3D DOOM — every project lives in its own clean repository.
+          </p>
+        </div>
+
+        <!-- Featured punkOS 0.3 Card with real QEMU screenshot -->
+        <article class="feature-showcase">
+          <div class="feature-media">
+            <img src="assets/punkos03_desktop.png" alt="punkOS 0.3 running live in QEMU + OVMF at 1280x800" width="1280" height="800" loading="lazy" decoding="async">
+          </div>
+          <div class="feature-body">
+            <span class="tag tag-sky">102 KB STATIC UEFI PE32+</span>
+            <h3>punkOS 0.3 — Bare-Metal Graphical OS</h3>
+            <p>
+              Compiles directly from 5 <code>.pnk</code> modules into a single bootable <code>BOOTX64.EFI</code> binary with
+              <strong>0 C, 0 Linux, 0 GRUB, 0 libc</strong>. Verified live in QEMU + OVMF and bootable from USB via our pure-Python FAT32 <code>build_img.py</code>.
+            </p>
+            <ul class="check-list">
+              <li>Real <code>EFI_SIMPLE_FILE_SYSTEM</code> FAT32 read, list &amp; persistent Save-to-Disk</li>
+              <li>Real bare-metal Ethernet II + ARP + IPv4 + ICMP Ping + DNS + TCP + HTTP/1.0 over <code>EFI_SNP</code></li>
+              <li>7 built-in apps: Browser, <code>punkTerm</code> shell, Files, <code>punkEdit</code>, System Monitor, Calculator, Settings</li>
+              <li>Crisp 5×7 mixed-case bitmap font, live hardware RTC clock, draggable shadowed windows &amp; 4 themes</li>
+            </ul>
+            <div class="card-links">
+              <a class="btn-primary btn-sm" href="https://github.com/punklang-dev/punkOS" target="_blank" rel="noopener">Explore punkOS 0.3</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="eco-grid">
+          <article class="eco-card">
+            <span class="tag tag-ok">DUAL EDITION BROWSER</span>
+            <h3>punkWeb 2.2 &amp; 1.0 Native</h3>
+            <p>
+              <strong>punkWeb 2.2</strong> is an ultra-light daily-driver browser (WebKit2 4.1 + GTK3 + zero-<code>libc</code> core) with
+              <strong>160-domain EasyList/EasyPrivacy Shield</strong> + per-site allowlist, persistent History &amp; Omnibox autocomplete,
+              Session Restore, Zoom pill, Private tabs, and an installable <code>.deb</code> builder.
+            </p>
+            <p class="muted-sm">
+              Includes <strong>punkWeb 1.0 Native</strong>: a 437 KB 0-<code>libc</code> browser engine written 100% in <code>punk</code> (TLS 1.3 + DOM + CSS + SVG/PNG/JPEG + JS).
+            </p>
+            <a class="card-link" href="https://github.com/punklang-dev/punkWeb" target="_blank" rel="noopener">View punkWeb &rarr;</a>
+          </article>
+
+          <article class="eco-card">
+            <span class="tag tag-amber">21 VERIFIED PROGRAMS</span>
+            <h3>punk-examples &amp; DOOM 3D</h3>
+            <p>
+              21 clean, real-world programs tested end-to-end by <code>./run_all.sh</code>: a playable textured 3D <strong>DOOM</strong> raycaster over raw X11,
+              arcade <strong>Breakout</strong>, packed <code>ByteBuf</code> IEEE CRC-32, static Linux <strong>ARM64 ELF64</strong>,
+              ESP32-C3 bare-metal blink, TCO/SIMD demos, and HTTP servers.
+            </p>
+            <a class="card-link" href="https://github.com/punklang-dev/punk-examples" target="_blank" rel="noopener">Browse Examples &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI-NATIVE DX -->
+    <section id="ai-dx" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">DESIGNED FOR HUMAN DEVELOPERS &amp; CODING AGENTS</p>
+          <h2>AI-Native Developer Experience</h2>
+          <p class="section-sub">
+            Zero ambiguity, single-file formal grammar, sub-2 ms structured feedback, and native IDE tooling without heavy runtimes.
+          </p>
+        </div>
+
+        <div class="dx-grid">
+          <article class="dx-card">
+            <h3><code>./punk check --json</code></h3>
+            <p>Machine-readable JSON diagnostics with exact file, 1-based line/column, and error messages so agents and editors iterate in milliseconds.</p>
+            <pre class="mini-code"><code>{"ok":false,"errors":[{"file":"app.pnk","line":4,"col":12,"message":"Undefined identifier"}]}</code></pre>
+          </article>
+
+          <article class="dx-card">
+            <h3><code>LLMS.txt</code> (~1,400 Tokens)</h3>
+            <p>Complete EBNF grammar, every built-in, memory ownership rule, and idiomatic <code>punk 0.7.0</code> pattern in one compact file any LLM fits effortlessly in context.</p>
+            <a class="card-link" href="https://raw.githubusercontent.com/punklang-dev/punk/main/LLMS.txt" target="_blank" rel="noopener">Open LLMS.txt &rarr;</a>
+          </article>
+
+          <article class="dx-card">
+            <h3>Zero-<code>libc</code> LSP &amp; VS Code</h3>
+            <p>A self-hosted JSON-RPC 2.0 Language Server (<code>initialize</code>, <code>textDocument/hover</code>, <code>textDocument/completion</code>) paired with a ready-to-use VS Code extension in <code>editors/vscode-punk/</code>.</p>
+            <a class="card-link" href="https://github.com/punklang-dev/punk/tree/main/editors/vscode-punk" target="_blank" rel="noopener">VS Code Extension &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/punk-logo.svg" alt="" width="28" height="28" loading="lazy" decoding="async">
+        <span><strong>punk 0.7.0</strong> · Dual-licensed MIT OR Apache-2.0</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/punklang-dev/punk" target="_blank" rel="noopener">punk</a>
+        <a href="https://github.com/punklang-dev/punk-examples" target="_blank" rel="noopener">punk-examples</a>
+        <a href="https://github.com/punklang-dev/punkOS" target="_blank" rel="noopener">punkOS</a>
+        <a href="https://github.com/punklang-dev/punkWeb" target="_blank" rel="noopener">punkWeb</a>
+        <a href="https://github.com/punklang-dev/punk/releases/tag/v0.7.0" target="_blank" rel="noopener">Releases</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

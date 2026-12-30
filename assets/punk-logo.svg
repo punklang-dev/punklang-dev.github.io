@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+  <polygon points="14,16 204,13 207,204 15,206" fill="#ffffff" stroke="#111111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="71,92 41,79 73,74 49,45 86,61 81,24 106,54 122,27 124,58 150,45 138,77" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="71,92 86,81 105,74 122,74 138,77" fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="71,92 66,112 69,130 73,144 69,175" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="138,77 143,93 140,99 160,118 144,122 148,130 140,133 146,140 142,151 126,154 114,155 115,175" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="140,133 131,134" fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+  <polyline points="126,96 139,98" fill="none" stroke="#111111" stroke-width="3.8" stroke-linecap="round"/>
+  <circle cx="133" cy="105" r="3.4" fill="#111111"/>
+  <polyline points="96,113 87,116 85,125 89,134 97,134" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="48,187 69,175 115,175 136,187" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
