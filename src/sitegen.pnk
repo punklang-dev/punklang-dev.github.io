@@ -1,0 +1,36 @@
+// ============================================================================
+// sitegen.pnk — 100% Pure `punk` Static Site Generator (0 Node, 0 Python, 0 libc!)
+// Compiles to a native static Linux x86-64 ELF64 binary and emits the entire
+// https://punklang-dev.github.io site into ./dist/
+// ============================================================================
+
+import "sitegen_html.pnk"
+import "sitegen_css.pnk"
+import "sitegen_js.pnk"
+
+fn main() -> i64 {
+    let mut html = vec_new()
+    generate_html(&mut html)
+    let p_html = bytes("dist/index.html")
+    let n_html = fs_write_vpath(&p_html, &html)
+
+    let mut css = vec_new()
+    generate_css(&mut css)
+    let p_css = bytes("dist/style.css")
+    let n_css = fs_write_vpath(&p_css, &css)
+
+    let mut js = vec_new()
+    generate_js(&mut js)
+    let p_js = bytes("dist/app.js")
+    let n_js = fs_write_vpath(&p_js, &js)
+
+    println("=== punk Static Site Generator (100% self-hosted, 0 libc) ===")
+    println("  dist/index.html : {} bytes", n_html)
+    println("  dist/style.css  : {} bytes", n_css)
+    println("  dist/app.js     : {} bytes", n_js)
+    if n_html > 1000 && n_css > 1000 && n_js > 1000 {
+        println("SITE GENERATED CLEANLY!")
+        return 0
+    }
+    return 1
+}
