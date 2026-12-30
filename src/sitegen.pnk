@@ -1,0 +1,125 @@
+// ============================================================================
+// sitegen.pnk — 100% Pure `punk` Static Site Generator (0 Node, 0 Python, 0 libc!)
+// Emits the complete https://punklang-dev.github.io site into ./dist/:
+//   - dist/index.html (SEO + OpenGraph/WhatsApp + JSON-LD + WCAG 2.2 AA)
+//   - dist/style.css  (Neo-Brutalist Punk Zine Dark & Paper Light themes)
+//   - dist/app.js     (Thin accessible bridge to punk_engine.wasm)
+//   - dist/robots.txt
+//   - dist/sitemap.xml
+//   - dist/manifest.webmanifest
+// ============================================================================
+
+import "sitegen_html.pnk"
+import "sitegen_css.pnk"
+import "sitegen_js.pnk"
+import "sitegen_i18n.pnk"
+
+fn generate_seo_files() -> i64 {
+    // 1. dist/robots.txt
+    let mut rob = vec_new()
+    let r1 = bytes("User-agent: *")
+    let r2 = bytes("Allow: /")
+    let r3 = bytes("")
+    let r4 = bytes("Sitemap: https://punklang-dev.github.io/sitemap.xml")
+    w_ln(&mut rob, &r1) w_ln(&mut rob, &r2) w_ln(&mut rob, &r3) w_ln(&mut rob, &r4)
+    let p_rob = bytes("dist/robots.txt")
+    let n_rob = fs_write_vpath(&p_rob, &rob)
+
+    // 2. dist/sitemap.xml (Multilingual xhtml:link hreflang + Image Sitemap)
+    let mut sm = vec_new()
+    let s01 = bytes("<?xml version=\"1.0\" encoding=\"UTF-8\"?>")
+    let s02 = bytes("<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:xhtml=\"http://www.w3.org/1999/xhtml\" xmlns:image=\"http://www.google.com/schemas/sitemap-image/1.1\">")
+    let s03 = bytes("  <url>")
+    let s04 = bytes("    <loc>https://punklang-dev.github.io/</loc>")
+    let s05 = bytes("    <lastmod>2026-12-30</lastmod>")
+    let s06 = bytes("    <changefreq>weekly</changefreq>")
+    let s07 = bytes("    <priority>1.0</priority>")
+    let sx0 = bytes("    <xhtml:link rel=\"alternate\" hreflang=\"x-default\" href=\"https://punklang-dev.github.io/\"/>")
+    let sx1 = bytes("    <xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"https://punklang-dev.github.io/\"/>")
+    let sx2 = bytes("    <xhtml:link rel=\"alternate\" hreflang=\"es\" href=\"https://punklang-dev.github.io/?lang=es\"/>")
+    let sx3 = bytes("    <xhtml:link rel=\"alternate\" hreflang=\"fr\" href=\"https://punklang-dev.github.io/?lang=fr\"/>")
+    let sx4 = bytes("    <xhtml:link rel=\"alternate\" hreflang=\"de\" href=\"https://punklang-dev.github.io/?lang=de\"/>")
+    let sx5 = bytes("    <xhtml:link rel=\"alternate\" hreflang=\"pt\" href=\"https://punklang-dev.github.io/?lang=pt\"/>")
+    let sx6 = bytes("    <xhtml:link rel=\"alternate\" hreflang=\"ja\" href=\"https://punklang-dev.github.io/?lang=ja\"/>")
+    let s08 = bytes("    <image:image>")
+    let s09 = bytes("      <image:loc>https://punklang-dev.github.io/assets/og-punk.png</image:loc>")
+    let s10 = bytes("      <image:title>punk — Systems Language, punkAI Studio 3.0 &amp; punkOS 0.5</image:title>")
+    let s11 = bytes("    </image:image>")
+    let s12 = bytes("    <image:image>")
+    let s13 = bytes("      <image:loc>https://punklang-dev.github.io/assets/punkai_studio_3.0.png</image:loc>")
+    let s14 = bytes("      <image:title>punkAI Studio 3.0 — 257 KB Native X11 AI IDE with Zero Dependencies</image:title>")
+    let s15 = bytes("    </image:image>")
+    let s16 = bytes("  </url>")
+    let s17 = bytes("</urlset>")
+    w_ln(&mut sm, &s01) w_ln(&mut sm, &s02) w_ln(&mut sm, &s03) w_ln(&mut sm, &s04)
+    w_ln(&mut sm, &s05) w_ln(&mut sm, &s06) w_ln(&mut sm, &s07)
+    w_ln(&mut sm, &sx0) w_ln(&mut sm, &sx1) w_ln(&mut sm, &sx2) w_ln(&mut sm, &sx3)
+    w_ln(&mut sm, &sx4) w_ln(&mut sm, &sx5) w_ln(&mut sm, &sx6)
+    w_ln(&mut sm, &s08) w_ln(&mut sm, &s09) w_ln(&mut sm, &s10) w_ln(&mut sm, &s11)
+    w_ln(&mut sm, &s12) w_ln(&mut sm, &s13) w_ln(&mut sm, &s14) w_ln(&mut sm, &s15)
+    w_ln(&mut sm, &s16) w_ln(&mut sm, &s17)
+    let p_sm = bytes("dist/sitemap.xml")
+    let n_sm = fs_write_vpath(&p_sm, &sm)
+
+    // 3. dist/manifest.webmanifest
+    let mut mf = vec_new()
+    let m01 = bytes("{")
+    let m02 = bytes("  \"name\": \"punk — Systems Language, punkAI Studio & punkOS\",")
+    let m03 = bytes("  \"short_name\": \"punk\",")
+    let m04 = bytes("  \"description\": \"Self-hosted 0-LLVM 0-libc systems language, punkAI Studio 3.0 (50 KB LLM + 257 KB X11 IDE) and punkOS 0.5 bare-metal UEFI OS.\",")
+    let m05 = bytes("  \"start_url\": \"/\",")
+    let m06 = bytes("  \"display\": \"standalone\",")
+    let m07 = bytes("  \"background_color\": \"#0A0A0B\",")
+    let m08 = bytes("  \"theme_color\": \"#0A0A0B\",")
+    let m09 = bytes("  \"lang\": \"en\",")
+    let m10 = bytes("  \"icons\": [")
+    let m11 = bytes("    { \"src\": \"assets/icon-192.png\", \"sizes\": \"192x192\", \"type\": \"image/png\" },")
+    let m12 = bytes("    { \"src\": \"assets/icon-512.png\", \"sizes\": \"512x512\", \"type\": \"image/png\" }")
+    let m13 = bytes("  ]")
+    let m14 = bytes("}")
+    w_ln(&mut mf, &m01) w_ln(&mut mf, &m02) w_ln(&mut mf, &m03) w_ln(&mut mf, &m04)
+    w_ln(&mut mf, &m05) w_ln(&mut mf, &m06) w_ln(&mut mf, &m07) w_ln(&mut mf, &m08)
+    w_ln(&mut mf, &m09) w_ln(&mut mf, &m10) w_ln(&mut mf, &m11) w_ln(&mut mf, &m12)
+    w_ln(&mut mf, &m13) w_ln(&mut mf, &m14)
+    let p_mf = bytes("dist/manifest.webmanifest")
+    let n_mf = fs_write_vpath(&p_mf, &mf)
+
+    println("  dist/robots.txt : {} bytes", n_rob)
+    println("  dist/sitemap.xml : {} bytes", n_sm)
+    println("  dist/manifest.webmanifest : {} bytes", n_mf)
+    return n_rob + n_sm + n_mf
+}
+
+fn main() -> i64 {
+    let mut html = vec_new()
+    generate_html(&mut html)
+    let p_html = bytes("dist/index.html")
+    let n_html = fs_write_vpath(&p_html, &html)
+
+    let mut css = vec_new()
+    generate_css(&mut css)
+    let p_css = bytes("dist/style.css")
+    let n_css = fs_write_vpath(&p_css, &css)
+
+    let mut js = vec_new()
+    generate_js(&mut js)
+    let p_js = bytes("dist/app.js")
+    let n_js = fs_write_vpath(&p_js, &js)
+
+    let mut i18n = vec_new()
+    generate_i18n(&mut i18n)
+    let p_i18n = bytes("dist/i18n.js")
+    let n_i18n = fs_write_vpath(&p_i18n, &i18n)
+
+    println("=== punk Static Site Generator (100% self-hosted, 0 libc) ===")
+    println("  dist/index.html : {} bytes", n_html)
+    println("  dist/style.css  : {} bytes", n_css)
+    println("  dist/app.js     : {} bytes", n_js)
+    println("  dist/i18n.js    : {} bytes", n_i18n)
+    let n_seo = generate_seo_files()
+    if n_html > 1000 && n_css > 1000 && n_js > 1000 && n_i18n > 1000 && n_seo > 200 {
+        println("SITE + SEO + PWA GENERATED CLEANLY!")
+        return 0
+    }
+    return 1
+}
