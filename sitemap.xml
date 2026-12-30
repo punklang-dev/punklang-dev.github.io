@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://punklang-dev.github.io/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://punklang-dev.github.io/assets/og-punk.png</image:loc>
+      <image:title>punk — Lenguaje de sistemas, punkAI Studio 3.0 y punkOS 0.5</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://punklang-dev.github.io/assets/punkai_studio_3.0.png</image:loc>
+      <image:title>punkAI Studio 3.0 — IDE de IA nativo X11 en 257 KB sin dependencias</image:title>
+    </image:image>
+  </url>
+</urlset>

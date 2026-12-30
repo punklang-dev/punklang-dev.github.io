@@ -1,263 +1,385 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="es" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>punk — AI-Native Systems Language, Bare-Metal OS &amp; Native WASM</title>
-  <meta name="description" content="punk is a self-hosted optimizing systems language targeting x86-64, ARM64, UEFI, WebAssembly, and ESP32-C3 with 0 LLVM, 0 libc, and 0 GC. Website generated &amp; powered by punk.">
+  <title>punk — Lenguaje de sistemas, punkAI Studio (257 KB) y punkOS (156 KB) · 0 LLVM · 0 libc</title>
+  <meta name="description" content="punk es un lenguaje auto-hospedado sin LLVM ni libc. Incluye punkAI Studio 3.0 (motor LLM GGUF AVX2 de 50 KB + IDE X11 nativo de 257 KB con TLS 1.3), punkOS 0.5 bare-metal UEFI y WebAssembly nativo en vivo.">
+  <meta name="keywords" content="punk programming language, lenguaje punk, compilador 0 libc, sin LLVM, punkAI Studio, motor GGUF AVX2, punkOS UEFI, WebAssembly nativo, alternativa minimalista Ollama">
+  <meta name="author" content="punklang-dev">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0A0A0B" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F3F1E7" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://punklang-dev.github.io/">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="assets/punk-logo.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <!-- Open Graph / WhatsApp / Telegram / LinkedIn Rich Card -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="punk">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://punklang-dev.github.io/">
+  <meta property="og:title" content="punk — Lenguaje de sistemas, punkAI Studio 3.0 (50 KB LLM) y punkOS 0.5">
+  <meta property="og:description" content="0 LLVM · 0 libc · 0 Python · 0 Electron. Motor IA local GGUF AVX2 en 50 KB + IDE X11 con navegador TLS 1.3 en 257 KB + sistema operativo UEFI en 156 KB. Pruebalo en vivo en WebAssembly.">
+  <meta property="og:image" content="https://punklang-dev.github.io/assets/og-punk.png">
+  <meta property="og:image:secure_url" content="https://punklang-dev.github.io/assets/og-punk.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo punk Mohawk junto a metricas reales: 50 KB motor LLM GGUF, 257 KB IDE X11 nativo, 156 KB punkOS UEFI y 1.53 ms #1 en memoria">
+  <!-- Twitter / X Large Summary Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="punk — Lenguaje de sistemas, punkAI Studio 3.0 y punkOS 0.5 (0 LLVM, 0 libc)">
+  <meta name="twitter:description" content="Compilador auto-hospedado en 5 arquitecturas, motor LLM GGUF AVX2 de 50 KB, IDE nativo X11 de 257 KB y OS bare-metal UEFI de 156 KB.">
+  <meta name="twitter:image" content="https://punklang-dev.github.io/assets/og-punk.png">
+  <meta name="twitter:image:alt" content="Tarjeta oficial del lenguaje punk con el logo Mohawk y benchmarks reales">
   <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"Organization","name":"punklang-dev","url":"https://punklang-dev.github.io/","logo":"https://punklang-dev.github.io/assets/icon-512.png","sameAs":["https://github.com/punklang-dev","https://github.com/punklang-dev/punk","https://github.com/punklang-dev/punkAI","https://github.com/punklang-dev/punkOS"]},
+    {"@type":"WebSite","name":"punk","url":"https://punklang-dev.github.io/","inLanguage":"es"},
+    {"@type":"SoftwareApplication","name":"punk Compiler","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, UEFI, WebAssembly, ARM64, RISC-V","softwareVersion":"0.7.0","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://github.com/punklang-dev/punk"},
+    {"@type":"SoftwareApplication","name":"punkAI Studio 3.0","applicationCategory":"DeveloperApplication","operatingSystem":"Linux x86-64","softwareVersion":"3.0","description":"IDE de escritorio nativo X11 de 257 KB y motor de inferencia LLM GGUF AVX2 de 50 KB sin Python ni libc.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://github.com/punklang-dev/punkAI"},
+    {"@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"Es punkAI como un Ollama minimalista o algo mas?","acceptedAnswer":{"@type":"Answer","text":"Es un motor LLM GGUF AVX2 de 50 KB sin libc mas un IDE grafico nativo X11 de 257 KB con navegador TLS 1.3, editor y terminal compilados 100% por el compilador punk sin LLVM ni Python."}},
+      {"@type":"Question","name":"Realmente no usa LLVM, libc, Python ni Electron?","acceptedAnswer":{"@type":"Answer","text":"Correcto. Tanto punkai2 (50 KB), punkai_studio (257 KB), punkOS (156 KB UEFI) como el propio compilador punk son binarios estaticos verificados con ldd sin dependencias dinamicas."}}
+    ]}
+  ]}
+  </script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">Saltar al contenido principal</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="punk home">
-        <img src="assets/punk-logo.svg" alt="punk Mohawk logo" width="38" height="38" decoding="async">
-        <span class="brand-name">punk</span>
-        <span class="ver-pill">v0.7.0 + WASM</span>
+      <a class="brand" href="#top" aria-label="Inicio de punk">
+        <img class="brand-sticker" src="assets/punk-logo.svg" alt="Logo punk Mohawk" width="44" height="44" fetchpriority="high" decoding="async">
+        <span class="brand-name">PUNK</span>
+        <span class="stamp">v0.7.0 + AI 3.0</span>
       </a>
-      <nav class="main-nav" aria-label="Primary">
-        <a href="#playground">WASM Playground</a>
-        <a href="#wasm-arena">WASM Lab</a>
+      <nav class="main-nav" aria-label="Navegacion principal">
+        <a href="#punkai">punkAI 3.0</a>
+        <a href="#playground">Playground</a>
+        <a href="#wasm-arena">WASM 3D</a>
         <a href="#benchmarks">Benchmarks</a>
         <a href="#ecosystem">punkOS 0.5</a>
-        <a href="#ai-dx">AI-Native</a>
+        <a href="#faq">FAQ</a>
       </nav>
       <div class="header-actions">
-        <button id="theme-toggle" class="btn-ghost" type="button" aria-label="Toggle theme"><span id="theme-label">Light</span></button>
-        <a class="btn-primary btn-sm hdr-gh" href="https://github.com/punklang-dev" target="_blank" rel="noopener">GitHub</a>
-        <button id="nav-toggle" class="btn-ghost nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav">&#9776;</button>
+        <button id="theme-toggle" class="btn-ink btn-sm" type="button" aria-label="Cambiar tema visual entre tinta oscura y papel zine"><span id="theme-label">Papel</span></button>
+        <a class="btn-volt btn-sm hdr-gh" href="https://github.com/punklang-dev" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <button id="nav-toggle" class="btn-ink btn-sm nav-toggle" type="button" aria-label="Abrir menu de navegacion" aria-expanded="false" aria-controls="mobile-nav">&#9776;</button>
       </div>
     </div>
-    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
-      <a href="#playground">WASM Playground</a>
-      <a href="#wasm-arena">WASM Lab</a>
-      <a href="#benchmarks">Benchmarks</a>
-      <a href="#compiler">Compiler</a>
-      <a href="#ecosystem">punkOS 0.5</a>
-      <a href="#ai-dx">AI-Native</a>
-      <a href="https://github.com/punklang-dev" target="_blank" rel="noopener">GitHub Org &rarr;</a>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Navegacion movil" hidden>
+      <a href="#punkai">punkAI Studio 3.0</a>
+      <a href="#playground">Playground WASM</a>
+      <a href="#wasm-arena">WASM 3D &amp; Q8 Lab</a>
+      <a href="#benchmarks">Benchmarks Reales</a>
+      <a href="#ecosystem">punkOS 0.5 &amp; Ecosistema</a>
+      <a href="#faq">Preguntas Frecuentes</a>
+      <a href="https://github.com/punklang-dev" target="_blank" rel="noopener noreferrer">GitHub Org &rarr;</a>
     </nav>
   </header>
+  <div class="punk-ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>NO LLVM /// NO LIBC /// NO PYTHON /// NO ELECTRON /// NO GC /// MOTOR LLM GGUF 50 KB /// IDE X11 NATIVO 257 KB /// PUNKOS UEFI 156 KB /// #1 MEMORIA 1.53 MS /// 100% SELF-HOSTED</span>
+      <span>NO LLVM /// NO LIBC /// NO PYTHON /// NO ELECTRON /// NO GC /// MOTOR LLM GGUF 50 KB /// IDE X11 NATIVO 257 KB /// PUNKOS UEFI 156 KB /// #1 MEMORIA 1.53 MS /// 100% SELF-HOSTED</span>
+    </div>
+  </div>
   <main id="main">
-    <section id="top" class="hero">
+    <section id="top" class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div id="wasm-badge" class="live-pill"><span class="pulse-dot"></span><span id="wasm-badge-text">Booting punk_engine.wasm (compiled natively by punk --target=wasm)...</span></div>
-          <p class="eyebrow">SELF-HOSTED · 3-STAGE FIXED POINT · 0 LLVM · 0 LIBC · 0 GC</p>
-          <h1>Systems speed.<br><span class="accent-text">Zero bloat.</span><br>Built for humans &amp; AI.</h1>
-          <p class="lead"><strong>punk</strong> compiles directly into native machine code for <strong>x86-64</strong>, <strong>ARM64</strong>, <strong>bare-metal UEFI</strong>, <strong>WebAssembly 1.0</strong>, and <strong>ESP32-C3 RISC-V</strong>. Even this website is generated by a 0-<code>libc</code> <code>punk</code> binary and runs real <code>punk</code> WebAssembly live in your browser.</p>
-          <div class="install-box" role="region" aria-label="One-line Linux installer">
+          <div id="wasm-badge" class="live-pill" role="status" aria-live="polite"><span class="pulse-dot" aria-hidden="true"></span><span id="wasm-badge-text">Arrancando punk_engine.wasm (compilado por punk --target=wasm)...</span></div>
+          <div class="hero-brand-row">
+            <div class="hero-logo-wrap"><img class="hero-logo" src="assets/punk-logo.svg" alt="Emblema punk Mohawk en blanco y negro" width="108" height="108" fetchpriority="high" decoding="async"></div>
+            <div>
+              <h1 id="hero-title">METAL PURO.<br><span class="hl-volt">CERO BASURA.</span><br><span class="hl-pink">100% PUNK.</span></h1>
+            </div>
+          </div>
+          <p class="lead"><strong>punk</strong> es un lenguaje de sistemas auto-hospedado que compila directo a codigo maquina para <strong>x86-64</strong>, <strong>ARM64</strong>, <strong>UEFI bare-metal</strong>, <strong>WebAssembly 1.0</strong> y <strong>ESP32-C3 RISC-V</strong> sin LLVM, sin <code>libc</code> y sin GC. Con el hemos construido un motor LLM GGUF de <strong>50 KB</strong>, un IDE X11 con navegador TLS 1.3 en <strong>257 KB</strong> y un sistema operativo UEFI en <strong>156 KB</strong>.</p>
+          <div class="install-box" role="region" aria-label="Instalador en una linea para Linux">
             <code id="install-cmd">curl -fsSL https://raw.githubusercontent.com/punklang-dev/punk/main/install.sh | sh</code>
-            <button id="copy-btn" class="copy-btn" type="button">Copy</button>
+            <button id="copy-btn" class="copy-btn" type="button">Copiar</button>
           </div>
           <span id="copy-status" class="sr-only" aria-live="polite"></span>
           <div class="hero-ctas">
-            <a class="btn-primary" href="#playground">Try Live punk WASM</a>
-            <a class="btn-secondary" href="https://github.com/punklang-dev/punk/releases/tag/v0.7.0" target="_blank" rel="noopener">Download v0.7.0</a>
-            <a class="btn-secondary" href="https://raw.githubusercontent.com/punklang-dev/punk/main/LLMS.txt" target="_blank" rel="noopener">LLMS.txt</a>
-            <a class="btn-secondary" href="https://github.com/punklang-dev/punkOS" target="_blank" rel="noopener">punkOS 0.5</a>
+            <a class="btn-volt" href="#punkai">Ver punkAI 3.0</a>
+            <a class="btn-pink" href="#wasm-arena">Probar WASM 3D</a>
+            <a class="btn-ink" href="#playground">Playground</a>
+            <a class="btn-ink" href="https://github.com/punklang-dev/punk/releases/tag/v0.7.0" target="_blank" rel="noopener noreferrer">v0.7.0</a>
           </div>
         </div>
         <div class="hero-visual">
-          <div class="hero-card">
-            <div class="code-chrome"><span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span><span class="code-filename">sieve_wasm_and_x86.pnk — 1 source, 5 targets</span></div>
-            <pre class="code-block"><code><span class="kw">fn</span> <span class="fn">sieve_count</span>(limit: <span class="ty">i64</span>) -&gt; <span class="ty">i64</span> {
-    <span class="kw">for</span> i <span class="kw">in</span> <span class="num">0</span>..=limit { mem_w8(i, <span class="num">1</span>) }
-    mem_w8(<span class="num">0</span>, <span class="num">0</span>)  mem_w8(<span class="num">1</span>, <span class="num">0</span>)
-    <span class="kw">let mut</span> p = <span class="num">2</span>
-    <span class="kw">while</span> p * p &lt;= limit {
-        <span class="kw">if</span> mem_r8(p) == <span class="num">1</span> {
-            <span class="kw">let mut</span> m = p * p
-            <span class="kw">while</span> m &lt;= limit { mem_w8(m, <span class="num">0</span>)  m += p }
-        }
-        p += <span class="num">1</span>
+          <div class="brutal-box brutal-volt">
+            <div class="term-bar"><span class="term-bar-left"><img class="mini-logo" src="assets/punk-logo.svg" alt="" width="20" height="20"><span>punk_native.pnk</span></span><span>5 TARGETS · 0 LIBC</span></div>
+            <pre class="code-block"><code><span class="cm">// Un unico lenguaje: Kernel, OS UEFI, WASM y Motor LLM AVX2</span>
+<span class="kw">fn</span> <span class="fn">q8_block_dot</span>(x: <span class="ty">i64</span>, w: <span class="ty">i64</span>) -&gt; <span class="ty">i64</span> {
+    <span class="kw">let mut</span> acc = <span class="num">0</span>
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="num">0</span>..<span class="num">32</span> {
+        acc += ptr_rs8(x, i) * ptr_rs8(w, i)
     }
-    <span class="kw">let mut</span> cnt = <span class="num">0</span>
-    <span class="kw">for</span> i <span class="kw">in</span> <span class="num">2</span>..=limit { <span class="kw">if</span> mem_r8(i) == <span class="num">1</span> { cnt += <span class="num">1</span> } }
-    <span class="kw">return</span> cnt
+    <span class="kw">return</span> acc
 }
-<span class="cm">// ./punk --target=wasm -&gt; 13 KB WASM live below!</span>
-<span class="cm">// ./punk --target=uefi -&gt; 156 KB punkOS 0.5!</span></code></pre>
+
+<span class="cm">// $ ./punk ai/punkai_gguf.pnk punkai2</span>
+<span class="cm">//   -&gt; 50 KB ELF64 estatico (0 libc, AVX2+F16C+FMA)</span>
+<span class="cm">// $ ./punk ai/punkai_studio.pnk punkai_studio</span>
+<span class="cm">//   -&gt; 257 KB IDE nativo X11 + TLS 1.3 (0 Python, 0 GTK)</span>
+<span class="cm">// $ ./punk --target=wasm site/punk_web_engine.pnk</span>
+<span class="cm">//   -&gt; 15 KB WASM corriendo ahora mismo en tu navegador!</span></code></pre>
           </div>
         </div>
       </div>
-      <div class="container stats-strip">
-        <div class="stat-tile"><div class="stat-val accent-ok">1.53 ms</div><div class="stat-lbl">#1 Memory Stress (5M ops)<br>Beats Rust -O3, g++, clang &amp; gcc</div></div>
-        <div class="stat-tile"><div class="stat-val accent-sky">0.17 ms</div><div class="stat-lbl">#1 Cold Start · 1,203 B ELF64<br>100% static binary, 0 dynamic libs</div></div>
-        <div class="stat-tile"><div class="stat-val accent-violet">13 KB</div><div class="stat-lbl">Native punk_engine.wasm<br>Zero LLVM · Zero Emscripten</div></div>
-        <div class="stat-tile"><div class="stat-val accent-amber">5 Targets</div><div class="stat-lbl">x86-64 · ARM64 · UEFI · WASM · RV32<br>3-stage fixed point (stage2 == stage3)</div></div>
+      <div class="container stats-strip" aria-label="Metricas verificadas">
+        <div class="stat-tile"><div class="stat-val c-volt">50 KB</div><div class="stat-lbl">Motor LLM GGUF AVX2<br>0 libc · Dolphin 3B · Qwen 0.5B/3B</div></div>
+        <div class="stat-tile"><div class="stat-val c-pink">257 KB</div><div class="stat-lbl">punkAI Studio 3.0 X11<br>IDE + Navegador TLS 1.3 · 0 Python</div></div>
+        <div class="stat-tile"><div class="stat-val c-volt">1.53 ms</div><div class="stat-lbl">#1 Memory Stress (5M ops)<br>Gana a Rust -O3, clang, g++ y gcc</div></div>
+        <div class="stat-tile"><div class="stat-val c-ink">156 KB</div><div class="stat-lbl">punkOS 0.5 UEFI OS<br>Multi-ventana · TCP/IP · 0 Linux</div></div>
       </div>
     </section>
-    <section id="playground" class="section section-alt">
+    <section id="punkai" class="section section-alt" aria-labelledby="punkai-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">POWERED BY REAL PUNK WEBASSEMBLY (0 SERVER · 100% IN-BROWSER)</p>
-          <h2>Live Interactive <code>punk</code> Playground</h2>
-          <p class="section-sub">Edit real <code>.pnk</code> code below and click <strong>Run in punk WASM</strong>. Your code is parsed and executed inside <code>punk_engine.wasm</code> (13 KB), written 100% in <code>punk</code> and compiled directly by <code>punk --target=wasm</code>.</p>
+          <p class="eyebrow">NOVEDAD · 100% PUNK PURO · 0 PYTHON · 0 ELECTRON · 0 LIBC</p>
+          <h2 id="punkai-title">punkAI Studio 3.0: IA local libre en 307 KB totales</h2>
+          <p class="section-sub">Un entorno de escritorio nativo X11 estilo Claude/Antigravity (<code>punkai_studio</code>, 257 KB) acoplado a un motor de inferencia GGUF v3 multi-hilo AVX2+F16C+FMA (<code>punkai2</code>, 50 KB) que ejecuta modelos abiertos en portatiles normales sin GPU.</p>
         </div>
-        <div class="play-shell">
-          <div class="play-toolbar">
-            <div class="preset-group" role="group" aria-label="Code presets">
-              <button class="preset-btn active" type="button" data-preset="hello">Gauss + WASM</button>
-              <button class="preset-btn" type="button" data-preset="fib">Fibonacci Loop</button>
-              <button class="preset-btn" type="button" data-preset="primes">Prime Finder</button>
-              <button class="preset-btn" type="button" data-preset="ifexpr">If-Expr &amp; Bits</button>
-              <button class="preset-btn" type="button" data-preset="collatz">Collatz Steps</button>
+        <div class="ai-showcase">
+          <figure class="ai-shot-wrap" style="margin:0">
+            <img src="assets/punkai_studio_3.0.png" alt="Captura real de punkAI Studio 3.0 ejecutandose en X11 nativo con chat de Dolphin 3.0 3B Libre, explorador de proyecto y navegador TLS 1.3 integrado" width="1280" height="798" loading="lazy" decoding="async">
+            <figcaption class="ai-cap">Captura real del framebuffer X11 de punkai_studio (257 KB, ldd: no es un ejecutable dinamico). Busqueda TLS 1.3 en vivo + respuesta real de Dolphin 3.0 3B Libre.</figcaption>
+          </figure>
+          <article class="brutal-box ai-card">
+            <span class="stamp stamp-volt">50 KB MOTOR + 257 KB IDE = 0 DEPENDENCIAS</span>
+            <h3>Mas alla de un wrapper de Ollama</h3>
+            <p class="muted-sm">No depende de Go, ni C++, ni Electron, ni GTK, ni OpenSSL, ni curl. Todo esta compilado por nuestro compilador propio <code>punk</code>.</p>
+            <ul class="check-list">
+              <li><strong>Motor AVX2/F16C/FMA 0-libc</strong>: soporta <code>F32</code>, <code>F16</code>, <code>Q4_0</code>, <code>Q8_0</code>, <code>Q4_K</code> y <code>Q6_K</code> con pool <code>SYS_clone</code> + <code>SYS_futex</code> work-stealing sin bloqueos.</li>
+              <li><strong>Navegador TLS 1.3 nativo</strong>: X25519 + ChaCha20-Poly1305 + SHA-256 + DNS UDP integrado para verificar fuentes en Internet en tiempo real.</li>
+              <li><strong>Workspace real</strong>: explorador de archivos (<code>SYS_getdents64</code>), editor de codigo con ejecucion <code>.pnk</code> en 1 clic y terminal integrada.</li>
+              <li><strong>Modelos libres sin sermones</strong>: <strong>Dolphin 3.0 Llama-3.2 3B</strong> (9–10.4 tok/s), <strong>Qwen2.5 3B</strong> (12.4 tok/s) y <strong>Qwen2.5 0.5B Turbo</strong> (78 tok/s, 358 MB RAM).</li>
+            </ul>
+            <div class="hero-ctas">
+              <a class="btn-volt btn-sm" href="https://github.com/punklang-dev/punkAI" target="_blank" rel="noopener noreferrer">Ver repo punkAI &rarr;</a>
+              <a class="btn-ink btn-sm" href="#wasm-arena">Probar kernel Q8_0 en WASM</a>
             </div>
-            <button id="play-run" class="btn-primary btn-sm" type="button">Run in punk WASM &#9654;</button>
+          </article>
+        </div>
+        <div class="ai-bottom-grid">
+          <div class="table-wrap">
+            <table class="punk-table">
+              <caption>Comparativa tecnica honesta: punkAI Studio 3.0 vs Ollama + UI Electron</caption>
+              <thead><tr><th scope="col">Caracteristica</th><th scope="col">punkAI Studio 3.0</th><th scope="col">Ollama + WebUI / Electron</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Peso del binario</th><td class="col-win">50 KB motor + 257 KB IDE</td><td>150–600 MB (Go + C++ + Chromium)</td></tr>
+                <tr><th scope="row">Dependencias externas</th><td class="col-win">0 (0 libc, 0 Python, 0 OpenSSL)</td><td>libc, libstdc++, Go runtime, Node/Browser</td></tr>
+                <tr><th scope="row">Arranque y carga GGUF</th><td class="col-win">30–46 ms (SYS_mmap directo)</td><td>1–4 s (daemon HTTP + UI web)</td></tr>
+                <tr><th scope="row">RAM del modelo 3B Q4_K</th><td>~1.9–2.0 GB (pesos puros)</td><td>~2.1–2.8 GB (pesos + overhead UI)</td></tr>
+                <tr><th scope="row">Soporte GPU / modelos</th><td>CPU x86-64 AVX2 (Llama/Qwen/Dolphin)</td><td>CUDA / Vulkan / Metal + cientos de modelos</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="brutal-box brutal-volt q8-calc">
+            <h3>Calculadora de Cuantizacion &amp; RAM</h3>
+            <p class="muted-sm">Por que un modelo 3B cabe en un portatil normal sin reventarlo: compara pesos FP32 vs cuantizados en <code>punkai2</code>.</p>
+            <div class="preset-group" role="group" aria-label="Seleccionar tamano de modelo">
+              <button class="preset-btn" type="button" aria-pressed="false" data-q8="m15">15M PQ8</button>
+              <button class="preset-btn" type="button" aria-pressed="false" data-q8="m05">0.5B Q4_0</button>
+              <button class="preset-btn active" type="button" aria-pressed="true" data-q8="m3b">3B Q4_K_M</button>
+              <button class="preset-btn" type="button" aria-pressed="false" data-q8="m7b">7B Q4_K_M</button>
+            </div>
+            <div class="q8-metrics" aria-live="polite">
+              <div class="q8-m"><strong id="q8-fp32">12.8 GB</strong><span>Peso original FP32</span></div>
+              <div class="q8-m"><strong id="q8-quant" class="c-volt">1.92 GB (Q4_K_M)</strong><span>En punkAI (SYS_mmap)</span></div>
+              <div class="q8-m"><strong id="q8-tps" class="c-pink">10.4 tok/s</strong><span>Velocidad CPU portatil</span></div>
+              <div class="q8-m"><strong id="q8-load">46 ms</strong><span>Tiempo de carga</span></div>
+            </div>
+            <p id="q8-note" class="muted-sm">Dolphin 3.0 Llama-3.2 3B Libre: espanol fluido, sin sermones y sin GPU.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="playground" class="section" aria-labelledby="play-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">100% EN TU NAVEGADOR · SIN SERVIDOR · WEBASSEMBLY NATIVO</p>
+          <h2 id="play-title">Playground interactivo de <code>punk</code></h2>
+          <p class="section-sub">Edita codigo <code>.pnk</code> real y pulsa <strong>Ejecutar en WASM</strong>. Se interpreta dentro de <code>punk_engine.wasm</code>, escrito en <code>punk</code> y compilado directo con <code>punk --target=wasm</code>.</p>
+        </div>
+        <div class="brutal-box">
+          <div class="play-toolbar">
+            <div class="preset-group" role="group" aria-label="Ejemplos predefinidos de codigo punk">
+              <button class="preset-btn active" type="button" aria-pressed="true" data-preset="hello">Gauss + WASM</button>
+              <button class="preset-btn" type="button" aria-pressed="false" data-preset="q8">Q8_0 IA Dot</button>
+              <button class="preset-btn" type="button" aria-pressed="false" data-preset="fib">Fibonacci</button>
+              <button class="preset-btn" type="button" aria-pressed="false" data-preset="primes">Primos</button>
+              <button class="preset-btn" type="button" aria-pressed="false" data-preset="ifexpr">If-Expr &amp; Bits</button>
+              <button class="preset-btn" type="button" aria-pressed="false" data-preset="collatz">Collatz</button>
+            </div>
+            <button id="play-run" class="btn-volt btn-sm" type="button">Ejecutar en WASM &#9654;</button>
           </div>
           <div class="play-grid">
             <div class="play-pane">
-              <div class="pane-hdr"><span>main.pnk</span><span class="mono-muted">Ctrl+Enter to run</span></div>
-              <textarea id="play-code" class="play-editor" spellcheck="false" aria-label="punk source code editor"></textarea>
+              <div class="pane-hdr"><label for="play-code">main.pnk</label><span>Ctrl+Enter para ejecutar</span></div>
+              <textarea id="play-code" class="play-editor" spellcheck="false" aria-label="Editor de codigo fuente punk"></textarea>
             </div>
             <div class="play-pane">
-              <div class="pane-hdr"><span>punk_engine.wasm stdout</span><span id="play-time" class="mono-ok">ready</span></div>
-              <pre id="play-out" class="play-output" aria-live="polite">Loading punk_engine.wasm...</pre>
+              <div class="pane-hdr"><span>stdout de punk_engine.wasm</span><span id="play-time" class="mono-ok">listo</span></div>
+              <pre id="play-out" class="play-output" role="status" aria-live="polite">Cargando punk_engine.wasm...</pre>
             </div>
           </div>
         </div>
       </div>
     </section>
-    <section id="wasm-arena" class="section">
+    <section id="wasm-arena" class="section section-alt" aria-labelledby="lab-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">ZERO-COPY LINEAR MEMORY · COMPILED BY PUNK --TARGET=WASM</p>
-          <h2>Live <code>punk</code> WASM Lab: 60 FPS Canvas &amp; Head-to-Head Benchmarks</h2>
-          <p class="section-sub">Both panels below execute compiled WebAssembly bytecode generated directly from <code>site/punk_web_engine.pnk</code> with zero LLVM, zero Emscripten, and zero external libraries.</p>
+          <p class="eyebrow">MEMORIA LINEAL CERO COPIAS · COMPILADO POR PUNK --TARGET=WASM</p>
+          <h2 id="lab-title">Laboratorio WASM en vivo: 3D Raycaster + Duelo Q8_0 vs JS</h2>
+          <p class="section-sub">Ambos paneles corren bytecode WebAssembly nativo salido de <code>site/punk_web_engine.pnk</code>: motor 3D estilo DOOM pixel a pixel, fractales interactivos y 6 pruebas de velocidad en tu propia CPU.</p>
         </div>
         <div class="lab-grid">
-          <article class="lab-card">
+          <article class="brutal-box brutal-volt lab-card">
             <div class="lab-head">
-              <div><h3>punk WASM Pixel Studio</h3><p class="muted-sm">Direct RGBA writes into WASM linear memory &rarr; zero-copy <code>ImageData</code></p></div>
-              <span id="canvas-fps" class="ver-pill">WASM Ready</span>
+              <div><h3>punk WASM 3D &amp; Pixel Studio</h3><p class="muted-sm">Escritura RGBA directa a memoria WASM &rarr; <code>ImageData</code> sin copias</p></div>
+              <span id="canvas-fps" class="stamp stamp-volt" aria-live="polite">WASM Listo</span>
             </div>
             <div class="canvas-wrap">
-              <canvas id="punk-canvas" width="480" height="280" aria-label="Live punk WebAssembly fractal and plasma canvas"></canvas>
+              <canvas id="punk-canvas" width="480" height="280" role="img" aria-label="Lienzo interactivo WebAssembly de punk: raycaster 3D estilo DOOM, fractal de Mandelbrot y plasma 60 FPS"></canvas>
             </div>
-            <div class="canvas-controls">
-              <button id="mode-fractal" class="preset-btn active" type="button">Mandelbrot (Click to Zoom)</button>
-              <button id="mode-plasma" class="preset-btn" type="button">60 FPS Plasma</button>
-              <button id="pal-btn" class="btn-ghost" type="button">Palette: Punk Neon</button>
-              <button id="zoom-reset" class="btn-ghost" type="button">Reset Zoom</button>
+            <div class="canvas-controls" role="group" aria-label="Modos del lienzo WASM">
+              <button id="mode-raycast" class="preset-btn active" type="button" aria-pressed="true">3D Raycaster</button>
+              <button id="mode-fractal" class="preset-btn" type="button" aria-pressed="false">Mandelbrot (Clic=Zoom)</button>
+              <button id="mode-plasma" class="preset-btn" type="button" aria-pressed="false">Plasma 60 FPS</button>
+              <button id="pal-btn" class="btn-ink btn-sm" type="button">Paleta: Punk Zine</button>
+              <button id="zoom-reset" class="btn-ink btn-sm" type="button">Reset</button>
             </div>
           </article>
-          <article class="lab-card">
+          <article class="brutal-box lab-card">
             <div class="lab-head">
-              <div><h3>Live punk WASM vs JavaScript</h3><p class="muted-sm">Run 5 identical integer/memory algorithms live on your CPU</p></div>
-              <button id="run-live-bench" class="btn-primary btn-sm" type="button">Run Live &#9889;</button>
+              <div><h3>punk WASM vs JavaScript en tu CPU</h3><p class="muted-sm">6 algoritmos identicos (incluye Q8_0 LLM MatMul) con checksum verificado</p></div>
+              <button id="run-live-bench" class="btn-pink btn-sm" type="button">Correr Duelo &#9889;</button>
             </div>
             <div id="live-bench-rows" class="live-bench-rows" aria-live="polite">
-              <p class="muted-sm">Click <strong>Run Live</strong> to race <code>punk_engine.wasm</code> against your browser JS engine with identical verified checksums.</p>
+              <p class="muted-sm">Pulsa <strong>Correr Duelo</strong> para enfrentar <code>punk_engine.wasm</code> contra el motor JS de tu navegador.</p>
             </div>
           </article>
         </div>
       </div>
     </section>
-    <section id="benchmarks" class="section section-alt">
+    <section id="benchmarks" class="section" aria-labelledby="bench-heading">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">100% MEASURED ON LINUX X86-64 · ZERO BENCHMARK HACKS</p>
-          <h2>Native Benchmarks vs C, C++, Rust, Java, Node &amp; Python</h2>
-          <p class="section-sub">Every language runs the identical algorithm on the same host (best-of-7). Reproduce locally via <code>python3 benchmarks/run_benchmarks.py</code>.</p>
+          <p class="eyebrow">100% MEDIDOS EN LINUX X86-64 · CERO TRUCOS DE BENCHMARK</p>
+          <h2 id="bench-heading">Benchmarks reales frente a C, C++, Rust, Java, Node y Python</h2>
+          <p class="section-sub">Mismo algoritmo en todos los lenguajes sobre la misma maquina (mejor de 7). Reproducible localmente con <code>python3 benchmarks/run_benchmarks.py</code>. Usa las flechas del teclado para navegar las pestanas.</p>
         </div>
-        <div class="bench-tabs" role="tablist" aria-label="Benchmark categories">
-          <button class="bench-tab active" role="tab" aria-selected="true" data-bench="memstress" type="button">Memory Stress (5M)</button>
-          <button class="bench-tab" role="tab" aria-selected="false" data-bench="coldstart" type="button">Cold Start (CLI)</button>
-          <button class="bench-tab" role="tab" aria-selected="false" data-bench="mandelbrot" type="button">Mandelbrot 400&times;400</button>
-          <button class="bench-tab" role="tab" aria-selected="false" data-bench="nqueens" type="button">N-Queens (12)</button>
-          <button class="bench-tab" role="tab" aria-selected="false" data-bench="sieve" type="button">Sieve 100k &times; 30</button>
-          <button class="bench-tab" role="tab" aria-selected="false" data-bench="binsize" type="button">Binary Size (KB)</button>
+        <div class="bench-tabs" role="tablist" aria-label="Categorias de benchmarks">
+          <button class="bench-tab active" role="tab" aria-selected="true" aria-controls="bench-panel" tabindex="0" data-bench="memstress" type="button">Memoria (5M)</button>
+          <button class="bench-tab" role="tab" aria-selected="false" aria-controls="bench-panel" tabindex="-1" data-bench="coldstart" type="button">Cold Start</button>
+          <button class="bench-tab" role="tab" aria-selected="false" aria-controls="bench-panel" tabindex="-1" data-bench="punkai" type="button">punkAI LLM (tok/s)</button>
+          <button class="bench-tab" role="tab" aria-selected="false" aria-controls="bench-panel" tabindex="-1" data-bench="mandelbrot" type="button">Mandelbrot</button>
+          <button class="bench-tab" role="tab" aria-selected="false" aria-controls="bench-panel" tabindex="-1" data-bench="nqueens" type="button">N-Reinas (12)</button>
+          <button class="bench-tab" role="tab" aria-selected="false" aria-controls="bench-panel" tabindex="-1" data-bench="sieve" type="button">Criba 100k&times;30</button>
+          <button class="bench-tab" role="tab" aria-selected="false" aria-controls="bench-panel" tabindex="-1" data-bench="binsize" type="button">Tamano Binario</button>
         </div>
-        <div class="bench-panel">
+        <div id="bench-panel" class="brutal-box bench-panel" role="tabpanel" tabindex="0">
           <div class="bench-meta"><h3 id="bench-title">Memory Stress</h3><p id="bench-note"></p></div>
           <div id="bench-bars" class="bench-bars" aria-live="polite"></div>
         </div>
       </div>
     </section>
-    <section id="compiler" class="section">
+    <section id="ecosystem" class="section section-alt" aria-labelledby="eco-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">ZERO LLVM · ZERO EXTERNAL ASSEMBLER OR LINKER</p>
-          <h2>4-Phase Self-Hosted Optimizing Compiler</h2>
-          <p class="section-sub">The entire compiler compiles itself to a byte-identical 3-stage fixed point (<code>stage2 == stage3</code>) in ~150 ms and emits 5 native targets.</p>
+          <p class="eyebrow">SOFTWARE DE SISTEMAS REAL · SIN LIBRERIAS AJENAS</p>
+          <h2 id="eco-title">Ecosistema punk: OS bare-metal, navegador, DOOM 3D y compilador</h2>
+          <p class="section-sub">Desde un sistema operativo UEFI multi-ventana arrancable por USB hasta un navegador completo, DOOM 3D y esta misma web generada con <code>sitegen.pnk</code>.</p>
         </div>
-        <div class="pipeline-grid">
-          <article class="pipe-card"><div class="pipe-num">01</div><h3>Frontend &amp; TAC IR</h3><p>Recursive-descent parser, ownership/borrow checks, <code>if</code>-expressions, <code>..=</code> ranges, packed <code>ByteBuf</code>, and 4-operand SSA-like IR.</p></article>
-          <article class="pipe-card"><div class="pipe-num">02</div><h3>General Optimizer</h3><p>Cost-based inlining, constant folding, CSE, copy propagation, 3-sweep DCE, LICM, positivity BCE, SSE2 vectorization, and true <code>jmp</code> TCO.</p></article>
-          <article class="pipe-card"><div class="pipe-num">03</div><h3>Linear Scan RegAlloc</h3><p>11 hardware registers, live-interval coalescing, shrink-wrapping, and <code>lea</code>/SIB addressing fusion on x86-64.</p></article>
-          <article class="pipe-card"><div class="pipe-num">04</div><h3>5 Native Backends</h3><p>Direct emission to Linux x86-64 ELF64, ARM64 ELF64, bare-metal UEFI PE32+, <strong>WebAssembly 1.0 (.wasm)</strong>, and ESP32-C3 RISC-V.</p></article>
-        </div>
-      </div>
-    </section>
-    <section id="ecosystem" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">REAL SYSTEMS SOFTWARE WRITTEN IN PUNK</p>
-          <h2>The punk Ecosystem</h2>
-          <p class="section-sub">From a true bare-metal multi-window UEFI operating system to a daily-driver browser, playable 3D DOOM, and this very website.</p>
-        </div>
-        <article class="feature-showcase">
+        <article class="brutal-box brutal-volt feature-showcase">
           <div class="feature-media">
-            <img id="gal-main" src="assets/punkos05_desktop.png" alt="punkOS 0.5 multi-window bare-metal UEFI desktop" width="1280" height="800" loading="lazy" decoding="async">
-            <p id="gal-cap" class="gal-caption">Multi-Window Boot Workspace: punkWeb OS Browser + punkTerm Shell side-by-side with 1:1 VMMouse.</p>
-            <div class="gal-strip" role="group" aria-label="punkOS 0.5 screenshots">
-              <button class="gal-thumb active" type="button" data-src="assets/punkos05_desktop.png" data-cap="Multi-Window Boot Workspace: Browser + punkTerm side-by-side with HW clipping and 1:1 VMMouse."><img src="assets/punkos05_desktop.png" alt="Multi-Window" width="240" height="150" loading="lazy" decoding="async"><span>Multi-Window</span></button>
-              <button class="gal-thumb" type="button" data-src="assets/punkos05_browser.png" data-cap="Real EFI_SNP Ethernet + ARP + IPv4 + DNS + TCP + HTTP/1.0 word-wrapped HTML tag renderer."><img src="assets/punkos05_browser.png" alt="Live HTML" width="240" height="150" loading="lazy" decoding="async"><span>Live HTML</span></button>
-              <button class="gal-thumb" type="button" data-src="assets/punkos05_ide_run.png" data-cap="Embedded bare-metal punk interpreter executing DEMO.PNK directly from FAT32 inside punkIDE."><img src="assets/punkos05_ide_run.png" alt="punkIDE Run" width="240" height="150" loading="lazy" decoding="async"><span>punkIDE Run</span></button>
-              <button class="gal-thumb" type="button" data-src="assets/punkos05_3d_calc.png" data-cap="Playable 3D raycaster arena with minimap + overlapping Calculator showing multi-window z-order."><img src="assets/punkos05_3d_calc.png" alt="punk3D + Calc" width="240" height="150" loading="lazy" decoding="async"><span>punk3D + Calc</span></button>
+            <img id="gal-main" src="assets/punkos05_desktop.png" alt="Escritorio multi-ventana de punkOS 0.5 UEFI bare-metal" width="1280" height="800" loading="lazy" decoding="async">
+            <p id="gal-cap" class="gal-caption">Escritorio multi-ventana al arrancar: punkWeb OS Browser + punkTerm Shell lado a lado con raton 1:1 VMMouse.</p>
+            <div class="gal-strip" role="group" aria-label="Capturas de punkOS 0.5">
+              <button class="gal-thumb active" type="button" aria-pressed="true" data-src="assets/punkos05_desktop.png" data-cap="Escritorio multi-ventana al arrancar: Browser + punkTerm con clipping por hardware y VMMouse 1:1."><img src="assets/punkos05_desktop.png" alt="Multi-Ventana" width="240" height="150" loading="lazy" decoding="async"><span>Multi-Ventana</span></button>
+              <button class="gal-thumb" type="button" aria-pressed="false" data-src="assets/punkos05_browser.png" data-cap="Pila real EFI_SNP Ethernet + ARP + IPv4 + DNS + TCP + HTTP/1.0 y renderizado HTML bare-metal."><img src="assets/punkos05_browser.png" alt="Red HTML" width="240" height="150" loading="lazy" decoding="async"><span>Red HTML</span></button>
+              <button class="gal-thumb" type="button" aria-pressed="false" data-src="assets/punkos05_ide_run.png" data-cap="Interprete punk embebido ejecutando DEMO.PNK directamente desde disco FAT32 dentro de punkIDE."><img src="assets/punkos05_ide_run.png" alt="punkIDE" width="240" height="150" loading="lazy" decoding="async"><span>punkIDE</span></button>
+              <button class="gal-thumb" type="button" aria-pressed="false" data-src="assets/punkos05_3d_calc.png" data-cap="Arena 3D raycaster jugable con minimapa + Calculadora solapada demostrando z-order multi-ventana."><img src="assets/punkos05_3d_calc.png" alt="punk3D + Calc" width="240" height="150" loading="lazy" decoding="async"><span>punk3D + Calc</span></button>
             </div>
           </div>
           <div class="feature-body">
-            <span class="tag tag-sky">156 KB STATIC UEFI PE32+ · 0 LINUX · 0 C · 0 LIBC</span>
-            <h3>punkOS 0.5 — Multi-Window Bare-Metal UEFI OS</h3>
-            <p>Compiled from 7 pure <code>.pnk</code> modules directly into a single bootable <code>BOOTX64.EFI</code> executable. Boots on real x86-64 UEFI PCs via USB or QEMU + OVMF with zero external libraries.</p>
+            <span class="stamp stamp-volt">156 KB UEFI PE32+ · 0 LINUX · 0 GRUB · 0 LIBC</span>
+            <h3>punkOS 0.5 — Sistema Operativo Bare-Metal</h3>
+            <p>Compilado desde 7 modulos <code>.pnk</code> puros a un unico ejecutable <code>BOOTX64.EFI</code> arrancable en PCs reales x86-64 desde USB o QEMU + OVMF.</p>
             <ul class="check-list">
-              <li><strong>Real Multi-Window Compositor</strong>: 8 simultaneous draggable, resizable, z-ordered windows with HW clipping &amp; cached Aurora wallpaper</li>
-              <li><strong>Built-in punk Interpreter</strong>: write <code>.pnk</code> files on FAT32 in <code>punkIDE</code> and execute them live with <code>Run &gt;</code> or <code>run DEMO.PNK</code></li>
-              <li><strong>Real Bare-Metal Network + HTML</strong>: <code>EFI_SNP</code> Ethernet II, ARP, IPv4, ICMP Ping, DNS, TCP, HTTP/1.0 &amp; HTML renderer</li>
-              <li><strong>8 Native Resizable Apps</strong>: Browser, <code>punkTerm</code> (<code>ls/cat/touch/rm/ps/kill/run</code>), FAT32 Files, <code>punkIDE</code>, Process Monitor, Calculator, Settings &amp; <code>punk3D Arena</code></li>
+              <li><strong>Compositor multi-ventana</strong>: hasta 8 ventanas arrastrables, redimensionables y con z-order real.</li>
+              <li><strong>Interprete punk integrado</strong>: escribe <code>.pnk</code> en FAT32 con <code>punkIDE</code> y ejecutalo en vivo.</li>
+              <li><strong>Red TCP/IP bare-metal</strong>: Ethernet II, ARP, IPv4, Ping ICMP, DNS, TCP y HTTP sobre <code>EFI_SNP</code>.</li>
+              <li><strong>8 apps nativas</strong>: Browser, <code>punkTerm</code>, Archivos FAT32, <code>punkIDE</code>, Monitor, Calculadora, Ajustes y <code>punk3D</code>.</li>
             </ul>
-            <div class="card-links">
-              <a class="btn-primary btn-sm" href="https://github.com/punklang-dev/punkOS" target="_blank" rel="noopener">Explore punkOS 0.5</a>
-            </div>
+            <a class="btn-volt btn-sm" href="https://github.com/punklang-dev/punkOS" target="_blank" rel="noopener noreferrer">Explorar punkOS 0.5 &rarr;</a>
           </div>
         </article>
+        <div class="pipeline-grid" style="margin-bottom:1.45rem">
+          <article class="pipe-card brutal-box"><div class="pipe-num">FASE 01</div><h3>Frontend &amp; TAC IR</h3><p>Parser recursivo, ownership/borrowing, <code>if</code>-expressions, rangos <code>..=</code>, <code>ByteBuf</code> y SSA-IR.</p></article>
+          <article class="pipe-card brutal-box"><div class="pipe-num">FASE 02</div><h3>Optimizador General</h3><p>Inlining por coste, plegado de constantes, CSE, DCE 3 pasadas, LICM, eliminacion de bounds checks y TCO real.</p></article>
+          <article class="pipe-card brutal-box"><div class="pipe-num">FASE 03</div><h3>RegAlloc &amp; AVX2</h3><p>Asignacion lineal de 11 registros, fusion <code>lea</code>/SIB y runtime nativo AVX2/F16C/FMA para inferencia IA.</p></article>
+          <article class="pipe-card brutal-box"><div class="pipe-num">FASE 04</div><h3>5 Backends Nativos</h3><p>Emision directa sin LLVM a x86-64 ELF64, ARM64, UEFI PE32+, WebAssembly 1.0 y RISC-V ESP32-C3 en ~150 ms.</p></article>
+        </div>
         <div class="eco-grid">
-          <article class="eco-card"><span class="tag tag-sky">100% PURE PUNK · 0 PYTHON · 0 LIBC</span><h3>punkAI Studio 3.0 — Native X11 AI IDE</h3><p>100% pure-<code>punk</code> Claude/Antigravity-style native X11 desktop IDE (<strong>257 KB</strong>, 0 GTK, 0 WebKit, 0 Python) + <strong>50 KB</strong> 0-<code>libc</code> GGUF v3 AVX2 engine (<code>Q4_K/Q6_K/Q4_0/Q8_0/F16</code>) with <strong>native TLS 1.3 Browser</strong>, Project File Explorer, Code Editor &amp; Terminal.</p><p class="muted-sm">Runs <strong>Dolphin 3.0 Llama-3.2 3B Libre</strong> &amp; <strong>Qwen2.5-3B Q4_K_M</strong> (~9–12 tok/s, 1.9 GB RAM, 30–46 ms load), <strong>Qwen2.5-0.5B</strong> at <strong>78 tok/s</strong> (358 MB RAM), and <code>stories15M</code> at <strong>516 tok/s</strong>.</p><a class="card-link" href="https://github.com/punklang-dev/punkAI" target="_blank" rel="noopener">Explore punkAI Studio 3.0 &rarr;</a></article>
-          <article class="eco-card"><span class="tag tag-ok">DUAL EDITION BROWSER</span><h3>punkWeb 2.2 &amp; 1.0 Native</h3><p><strong>punkWeb 2.2</strong> pairs a 0-<code>libc</code> core with WebKit2 4.1 + GTK3, 160-domain EasyList Shield + per-site allowlist, History + Omnibox autocomplete, Session Restore, and a <code>.deb</code> package builder.</p><p class="muted-sm">Includes <strong>punkWeb 1.0 Native</strong>: a 437 KB 0-<code>libc</code> engine written 100% in <code>punk</code> (TLS 1.3 + DOM + CSS + SVG/PNG/JPEG + JS).</p><a class="card-link" href="https://github.com/punklang-dev/punkWeb" target="_blank" rel="noopener">View punkWeb &rarr;</a></article>
-          <article class="eco-card"><span class="tag tag-amber">21 VERIFIED PROGRAMS</span><h3>punk-examples &amp; DOOM 3D</h3><p>21 clean, real-world programs verified by <code>./run_all.sh</code>: textured 3D <strong>DOOM</strong> raycaster over raw X11, arcade <strong>Breakout</strong>, packed <code>ByteBuf</code> IEEE CRC-32, static ARM64 ELF64, and ESP32-C3 bare-metal blink.</p><p class="muted-sm">Every example compiles in &lt;2 ms into a tiny static binary with zero runtime dependencies.</p><a class="card-link" href="https://github.com/punklang-dev/punk-examples" target="_blank" rel="noopener">Browse Examples &rarr;</a></article>
+          <article class="eco-card brutal-box"><div><span class="stamp stamp-volt">NAVEGADOR DUAL</span><h3>punkWeb 1.0 Nativo &amp; 2.2</h3><p><strong>punkWeb 1.0 Nativo</strong>: motor web completo en 437 KB 0-<code>libc</code> escrito 100% en <code>punk</code> (TLS 1.3 + DOM + CSS + SVG/PNG/JPEG + JS).</p><p class="muted-sm">Incluye edicion 2.2 con escudo anti-anuncios de 160 dominios, historial y paquete .deb.</p></div>
+            <a class="card-link" href="https://github.com/punklang-dev/punkWeb" target="_blank" rel="noopener noreferrer">Ver punkWeb &rarr;</a></article>
+          <article class="eco-card brutal-box"><div><span class="stamp ">21 PROGRAMAS</span><h3>punk-examples &amp; DOOM 3D</h3><p>21 proyectos reales verificados: <strong>DOOM 3D</strong> texturizado sobre X11 puro, Breakout arcade, CRC-32 IEEE, binarios ARM64 y firmware ESP32-C3.</p><p class="muted-sm">Cada ejemplo compila en menos de 2 ms a un ejecutable estatico sin dependencias.</p></div>
+            <a class="card-link" href="https://github.com/punklang-dev/punk-examples" target="_blank" rel="noopener noreferrer">Ver Ejemplos &rarr;</a></article>
+          <article class="eco-card brutal-box"><div><span class="stamp stamp-ink">AI-NATIVE DX</span><h3>LLMS.txt + LSP 0-libc + Web</h3><p>Diagnosticos estructurados con <code>./punk check --json</code>, especificacion completa en <code>LLMS.txt</code> (~1.400 tokens) y extension VS Code.</p><p class="muted-sm">Esta misma web la genera <code>sitegen.pnk</code> y la impulsa <code>punk_engine.wasm</code>.</p></div>
+            <a class="card-link" href="https://raw.githubusercontent.com/punklang-dev/punk/main/LLMS.txt" target="_blank" rel="noopener noreferrer">Abrir LLMS.txt &rarr;</a></article>
         </div>
       </div>
     </section>
-    <section id="ai-dx" class="section">
+    <section id="faq" class="section" aria-labelledby="faq-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">DESIGNED FOR HUMANS, CODING AGENTS &amp; ZERO-DEPENDENCY WEB</p>
-          <h2>AI-Native DX &amp; How This Website Is Built</h2>
-          <p class="section-sub">Zero ambiguity, sub-2 ms JSON diagnostics, and full vertical sovereignty — including this very GitHub Pages site.</p>
+          <p class="eyebrow">TRANSPARENCIA TECNICA · CERO HUMO</p>
+          <h2 id="faq-title">Preguntas frecuentes sobre punk y punkAI</h2>
         </div>
-        <div class="dx-grid">
-          <article class="dx-card"><h3><code>./punk check --json</code></h3><p>Machine-readable JSON diagnostics with exact file, 1-based line/column, and messages so agents iterate in milliseconds.</p><pre class="mini-code"><code>{"ok":false,"errors":[{"file":"app.pnk","line":4,"col":12,"message":"Undefined identifier"}]}</code></pre></article>
-          <article class="dx-card"><h3><code>LLMS.txt</code> + Zero-<code>libc</code> LSP</h3><p>Complete EBNF grammar &amp; idioms in ~1,400 tokens plus a self-hosted JSON-RPC 2.0 Language Server and VS Code extension in <code>editors/vscode-punk/</code>.</p><a class="card-link" href="https://raw.githubusercontent.com/punklang-dev/punk/main/LLMS.txt" target="_blank" rel="noopener">Open LLMS.txt &rarr;</a></article>
-          <article class="dx-card"><h3>Built Mostly in <code>punk</code></h3><p><strong>Static Site Generator</strong>: <code>site/sitegen.pnk</code> compiles to a native 0-<code>libc</code> ELF64 binary that emits this HTML/CSS/JS.<br><strong>Runtime Engine</strong>: <code>site/punk_web_engine.pnk</code> compiles via <code>punk --target=wasm</code> to <code>punk_engine.wasm</code> (13 KB) powering every interactive demo above.</p><a class="card-link" href="https://github.com/punklang-dev/punk/tree/main/site" target="_blank" rel="noopener">Inspect Site Source in punk &rarr;</a></article>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>¿Es punkAI como un Ollama en 50 KB o algo mas bestia?</summary>
+            <div class="faq-body">A nivel de ingenieria de sistemas es mas radical: en <strong>307 KB totales</strong> (50 KB motor GGUF AVX2 + 257 KB IDE grafico X11 + navegador TLS 1.3) tienes inferencia local + interfaz completa sin C, Go, Python ni Electron. Eso si, los pesos de un modelo 3B ocupan ~1.9 GB igual que en cualquier motor, y hoy corremos en CPU x86-64 mientras Ollama anade aceleracion GPU CUDA/Metal.</div>
+          </details>
+          <details class="faq-item">
+            <summary>¿De verdad no usa LLVM, libc, Python ni GTK?</summary>
+            <div class="faq-body">Si, comprobable con <code>ldd punkai2</code> y <code>ldd punkai_studio</code>: ambos responden <code>no es un ejecutable dinamico</code>. El compilador <code>punk</code> se compila a si mismo hasta un punto fijo identico byte a byte (<code>stage2 == stage3</code>).</div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Esta web tambien esta hecha en punk?</summary>
+            <div class="faq-body">Si. El generador estatico <code>site/sitegen.pnk</code> se compila a un binario ELF64 0-libc que emite el HTML, CSS, JS, <code>sitemap.xml</code>, <code>robots.txt</code> y <code>manifest.webmanifest</code>; y el motor interactivo (Playground, 3D Raycaster y duelos Q8_0) es <code>punk_engine.wasm</code> compilado por <code>punk --target=wasm</code>.</div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Como puedo probar punkAI Studio 3.0 en mi Linux?</summary>
+            <div class="faq-body">Clona <code>punklang-dev/punkAI</code> junto al compilador <code>punk</code> y ejecuta <code>./run_studio.sh</code>. Compila automaticamente los binarios en milisegundos, descarga Dolphin 3.0 3B Libre si no hay GGUF local y abre la ventana nativa X11 al instante.</div>
+          </details>
         </div>
       </div>
     </section>
   </main>
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-brand"><img src="assets/punk-logo.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><span><strong>punk 0.7.0</strong> · Generated by <code>sitegen.pnk</code> &amp; powered by <code>punk_engine.wasm</code> · MIT OR Apache-2.0</span></div>
-      <div class="footer-links">
-        <a href="https://github.com/punklang-dev/punk" target="_blank" rel="noopener">punk</a>
-        <a href="https://github.com/punklang-dev/punkAI" target="_blank" rel="noopener">punkAI</a>
-        <a href="https://github.com/punklang-dev/punkOS" target="_blank" rel="noopener">punkOS</a>
-        <a href="https://github.com/punklang-dev/punkWeb" target="_blank" rel="noopener">punkWeb</a>
-        <a href="https://github.com/punklang-dev/punk-examples" target="_blank" rel="noopener">punk-examples</a>
+      <div class="footer-brand">
+        <img src="assets/punk-logo.svg" alt="Logo punk Mohawk" width="42" height="42" loading="lazy" decoding="async">
+        <span><strong>PUNK 0.7.0</strong> · Generado por <code>sitegen.pnk</code> y ejecutado por <code>punk_engine.wasm</code> · MIT / Apache-2.0</span>
       </div>
+      <nav class="footer-links" aria-label="Repositorios oficiales en GitHub">
+        <a href="https://github.com/punklang-dev/punk" target="_blank" rel="noopener noreferrer">punk</a>
+        <a href="https://github.com/punklang-dev/punkAI" target="_blank" rel="noopener noreferrer">punkAI</a>
+        <a href="https://github.com/punklang-dev/punkOS" target="_blank" rel="noopener noreferrer">punkOS</a>
+        <a href="https://github.com/punklang-dev/punkWeb" target="_blank" rel="noopener noreferrer">punkWeb</a>
+        <a href="https://github.com/punklang-dev/punk-examples" target="_blank" rel="noopener noreferrer">Ejemplos</a>
+      </nav>
     </div>
   </footer>
   <script src="app.js" defer></script>
