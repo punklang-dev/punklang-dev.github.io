@@ -225,7 +225,7 @@ fn emit_hero(b: &mut VecI64) -> void {
     let h39 = bytes("<span class=\"cm\">// $ ./punk ai/punkai_studio.pnk punkai_studio</span>")
     let h40 = bytes("<span class=\"cm\">//   -&gt; 257 KB native X11 IDE + TLS 1.3 (0 Python, 0 GTK)</span>")
     let h41 = bytes("<span class=\"cm\">// $ ./punk --target=wasm site/punk_web_engine.pnk</span>")
-    let h42 = bytes("<span class=\"cm\">//   -&gt; 16 KB WASM running live inside your browser!</span></code></pre>")
+    let h42 = bytes("<span class=\"cm\">//   -&gt; 9.4 KB structured WASM running live in your browser!</span></code></pre>")
     let h43 = bytes("          </div>")
     let h44 = bytes("        </div>")
     let h45 = bytes("      </div>")

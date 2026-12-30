@@ -85,23 +85,25 @@ function jsQ8Matmul(rows, cols) { const x = new Uint8Array(cols), w = new Uint8A
 function runLiveBenchmarks() {
   if (!wasm) return;
   const tests = [
-    { name: "Q8_0 LLM MatMul (128x512)", runW: () => Number(wasm.bench_q8_matmul(128n, 512n)), runJ: () => jsQ8Matmul(128, 512) },
+    { name: "Q8_0 LLM MatMul (2048x512)", runW: () => Number(wasm.bench_q8_matmul(2048n, 512n)), runJ: () => jsQ8Matmul(2048, 512) },
     { name: "Recursive fib(33)", runW: () => Number(wasm.bench_fib(33n)), runJ: () => jsFib(33) },
-    { name: "Sieve 50k x 15", runW: () => Number(wasm.bench_sieve(50000n, 15n)), runJ: () => jsSieve(50000, 15) },
+    { name: "Sieve 50k x 40", runW: () => Number(wasm.bench_sieve(50000n, 40n)), runJ: () => jsSieve(50000, 40) },
     { name: "Collatz Max (100k)", runW: () => Number(wasm.bench_collatz(100000n)), runJ: () => jsCollatz(100000) },
     { name: "Mandelbrot 240x180", runW: () => Number(wasm.bench_mandel_checksum(240n, 180n, 96n)), runJ: () => jsMandel(240, 180, 96) },
-    { name: "IEEE CRC32 (4KB x 16)", runW: () => Number(wasm.bench_crc32(4096n, 16n)), runJ: () => jsCrc32(4096, 16) }
+    { name: "IEEE CRC32 (4KB x 64)", runW: () => Number(wasm.bench_crc32(4096n, 64n)), runJ: () => jsCrc32(4096, 64) }
   ];
   const box = document.getElementById("live-bench-rows");
   box.replaceChildren();
   const jsLbl = tr("js_eng");
   for (const t of tests) {
+    t.runW(); t.runJ(); // symmetric JIT warmup for both WASM & JS
     const tw0 = performance.now(); const rw = t.runW(); const tw = performance.now() - tw0;
     const tj0 = performance.now(); const rj = t.runJ(); const tj = performance.now() - tj0;
     const mx = Math.max(tw, tj, 0.1);
     const ok = rw === rj ? "OK" : "DIFF";
+    const spd = tw > 0.05 ? (tj / tw).toFixed(1) + "x · " : "";
     const item = document.createElement("div"); item.className = "lb-item";
-    item.innerHTML = `<div class="lb-top"><span>${t.name}</span><span class="lb-ratio">chk=${rw} (${ok})</span></div>` +
+    item.innerHTML = `<div class="lb-top"><span>${t.name}</span><span class="lb-ratio">${spd}chk=${rw} (${ok})</span></div>` +
       `<div class="lb-bars"><div class="lb-line"><span class="bar-lang is-punk">punk WASM</span><div class="bar-track"><div class="bar-fill is-punk" style="width:${Math.max(5,(tw/mx)*100).toFixed(1)}%"></div></div><span class="bar-val is-punk">${tw.toFixed(1)} ms</span></div>` +
       `<div class="lb-line"><span class="bar-lang">${jsLbl}</span><div class="bar-track"><div class="bar-fill is-other" style="width:${Math.max(5,(tj/mx)*100).toFixed(1)}%"></div></div><span class="bar-val">${tj.toFixed(1)} ms</span></div></div>`;
     box.appendChild(item);
