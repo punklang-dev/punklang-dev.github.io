@@ -162,14 +162,17 @@ fn emit_js_part4(b: &mut VecI64) -> void {
     let j32 = bytes("function applyTheme(t) { root.setAttribute(\"data-theme\", t); tLbl.textContent = t === \"dark\" ? \"Light\" : \"Dark\"; try { localStorage.setItem(\"punk-theme\", t); } catch {} }")
     let j33 = bytes("try { const s = localStorage.getItem(\"punk-theme\"); if (s === \"light\" || s === \"dark\") applyTheme(s); } catch {}")
     let j34 = bytes("document.getElementById(\"theme-toggle\").addEventListener(\"click\", () => applyTheme(root.getAttribute(\"data-theme\") === \"dark\" ? \"light\" : \"dark\"));")
-    let j35 = bytes("renderBench(\"memstress\");")
-    let j36 = bytes("bootPunkWasm();")
+    let j35 = bytes("const navBtn = document.getElementById(\"nav-toggle\"), mobNav = document.getElementById(\"mobile-nav\");")
+    let j36 = bytes("if (navBtn && mobNav) { navBtn.addEventListener(\"click\", () => { const open = mobNav.hidden; mobNav.hidden = !open; navBtn.setAttribute(\"aria-expanded\", String(open)); }); mobNav.querySelectorAll(\"a\").forEach(a => a.addEventListener(\"click\", () => { mobNav.hidden = true; navBtn.setAttribute(\"aria-expanded\", \"false\"); })); }")
+    let j37 = bytes("renderBench(\"memstress\");")
+    let j38 = bytes("bootPunkWasm();")
     w_ln(b, &j01) w_ln(b, &j02) w_ln(b, &j03) w_ln(b, &j04) w_ln(b, &j05) w_ln(b, &j06)
     w_ln(b, &j07) w_ln(b, &j08) w_ln(b, &j09) w_ln(b, &j10) w_ln(b, &j11) w_ln(b, &j12)
     w_ln(b, &j13) w_ln(b, &j14) w_ln(b, &j15) w_ln(b, &j16) w_ln(b, &j17) w_ln(b, &j18)
     w_ln(b, &j19) w_ln(b, &j20) w_ln(b, &j21) w_ln(b, &j22) w_ln(b, &j23) w_ln(b, &j24)
     w_ln(b, &j25) w_ln(b, &j26) w_ln(b, &j27) w_ln(b, &j28) w_ln(b, &j29) w_ln(b, &j30)
     w_ln(b, &j31) w_ln(b, &j32) w_ln(b, &j33) w_ln(b, &j34) w_ln(b, &j35) w_ln(b, &j36)
+    w_ln(b, &j37) w_ln(b, &j38)
 }
 
 fn generate_js(b: &mut VecI64) -> void {

@@ -129,5 +129,7 @@ const root = document.documentElement, tLbl = document.getElementById("theme-lab
 function applyTheme(t) { root.setAttribute("data-theme", t); tLbl.textContent = t === "dark" ? "Light" : "Dark"; try { localStorage.setItem("punk-theme", t); } catch {} }
 try { const s = localStorage.getItem("punk-theme"); if (s === "light" || s === "dark") applyTheme(s); } catch {}
 document.getElementById("theme-toggle").addEventListener("click", () => applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+const navBtn = document.getElementById("nav-toggle"), mobNav = document.getElementById("mobile-nav");
+if (navBtn && mobNav) { navBtn.addEventListener("click", () => { const open = mobNav.hidden; mobNav.hidden = !open; navBtn.setAttribute("aria-expanded", String(open)); }); mobNav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { mobNav.hidden = true; navBtn.setAttribute("aria-expanded", "false"); })); }
 renderBench("memstress");
 bootPunkWasm();
